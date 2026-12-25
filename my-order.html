@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -8,7 +9,7 @@
     header { background: #e65100; color: white; padding: 20px; }
     #order-box { width: 88%; max-width: 500px; margin: 40px auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px #999; }
     #status { font-size: 22px; font-weight: bold; color: #e65100; line-height: 1.5; }
-    button { background: #e65100; color: white; border: none; border-radius: 8px; padding: 12px 18px; font-size: 16px; margin: 10px 5px; }
+    button { background: #e65100; color: white; border: none; border-radius: 8px; padding: 12px 18px; font-size: 16px; margin: 10px 5px; cursor: pointer; }
     #cancel-button { background: #c62828; display: none; }
     #cancel-note { color: #c62828; font-weight: bold; }
     #history-box { margin-top: 28px; padding-top: 18px; border-top: 1px solid #ddd; }
@@ -16,14 +17,22 @@
   </style>
 </head>
 <body>
+
   <header><h1>RS Food</h1></header>
+
   <div id="order-box">
     <h2>My Order</h2>
     <p id="order-id"></p>
     <p id="status">Loading...</p>
+
     <button id="cancel-button" onclick="cancelOrder()">Cancel Order</button>
     <p id="cancel-note"></p>
-    <button onclick="window.location.href='index.html?menu=1'">Back to Menu</button>
+
+    <!-- Back to Menu: Directly opens menu.html -->
+    <button onclick="window.location.replace('menu.html')">
+      Back to Menu
+    </button>
+
     <div id="history-box">
       <h2>Delivered Order History</h2>
       <div id="history-list">No delivered orders yet.</div>
@@ -46,10 +55,13 @@
 
     const app = initializeApp(firebaseConfig);
     const database = getDatabase(app);
+
     const token = localStorage.getItem("rsFoodTrackingToken");
     const orderId = localStorage.getItem("rsFoodOrderId");
     const orderKey = localStorage.getItem("rsFoodOrderKey");
+
     let latestStatus = null;
+
     let orderHistory = JSON.parse(
       localStorage.getItem("rsFoodOrderHistory") || "[]"
     );
@@ -67,6 +79,7 @@
         Rejected: "Sorry, your order has been rejected.",
         Cancelled: "This order has been cancelled."
       };
+
       return messages[status] || "Current Status: " + status;
     }
 
@@ -76,6 +89,7 @@
 
     function renderOrderHistory() {
       const historyList = document.getElementById("history-list");
+
       const deliveredOrders = orderHistory.filter(function(order) {
         return order.status === "Delivered";
       });
@@ -89,6 +103,7 @@
         const items = (order.items || []).map(function(item) {
           return item.name + " × " + item.quantity;
         }).join("<br>");
+
         const date = order.createdAt
           ? new Date(order.createdAt).toLocaleString("en-IN") : "";
 
@@ -109,6 +124,7 @@
           ref(database, "orderStatus/" + historyOrder.trackingToken),
           function(snapshot) {
             const statusData = snapshot.val();
+
             if (statusData && statusData.status) {
               historyOrder.status = statusData.status;
               saveHistory();
@@ -123,15 +139,25 @@
       const cancelButton = document.getElementById("cancel-button");
       const cancelNote = document.getElementById("cancel-note");
 
-      if (latestStatus && latestStatus.status === "Accepted" &&
-          latestStatus.acceptedAt && Date.now() <= latestStatus.acceptedAt + 180000) {
-        const seconds = Math.ceil((latestStatus.acceptedAt + 180000 - Date.now()) / 1000);
+      if (
+        latestStatus &&
+        latestStatus.status === "Accepted" &&
+        latestStatus.acceptedAt &&
+        Date.now() <= latestStatus.acceptedAt + 180000
+      ) {
+        const seconds = Math.ceil(
+          (latestStatus.acceptedAt + 180000 - Date.now()) / 1000
+        );
+
         cancelButton.style.display = "inline-block";
-        cancelNote.textContent = "You can cancel within " + seconds + " seconds.";
+        cancelNote.textContent =
+          "You can cancel within " + seconds + " seconds.";
       } else {
         cancelButton.style.display = "none";
-        cancelNote.textContent = latestStatus && latestStatus.status === "Accepted"
-          ? "3-minute cancellation time is over." : "";
+
+        cancelNote.textContent =
+          latestStatus && latestStatus.status === "Accepted"
+            ? "3-minute cancellation time is over." : "";
       }
     }
 
@@ -149,6 +175,7 @@
 
         document.getElementById("cancel-note").textContent =
           "Your order has been cancelled.";
+
       } catch (error) {
         document.getElementById("cancel-note").textContent =
           "Cancellation could not be completed. Please try again.";
@@ -159,17 +186,22 @@
     watchOrderHistory();
 
     if (!token) {
-      document.getElementById("status").textContent = "Place an order first.";
+      document.getElementById("status").textContent =
+        "Place an order first.";
     } else {
       onValue(ref(database, "orderStatus/" + token), function(snapshot) {
         latestStatus = snapshot.val();
+
         document.getElementById("status").textContent = latestStatus
           ? customerMessage(latestStatus.status)
           : "Order status not found.";
+
         showCancelOption();
       });
+
       setInterval(showCancelOption, 1000);
     }
   </script>
+
 </body>
 </html>
