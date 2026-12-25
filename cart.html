@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e65100">
+<title>RS Food Express - My Cart</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:0 0 85px;font-family:Arial,sans-serif;background:#fff3e0;color:#292929;text-align:center}
+header{background:#e65100;color:white;padding:20px 15px}
+header h1{margin:0;font-size:24px}
+main{width:92%;max-width:650px;margin:22px auto;background:white;padding:20px;border-radius:16px;box-shadow:0 2px 12px #00000018}
+h2{color:#4b1d0d}
+.cart-row{display:grid;grid-template-columns:minmax(0,1fr) 38px 28px 38px 65px;align-items:center;gap:5px;margin:13px 0;text-align:left;padding:10px 0;border-bottom:1px solid #eee}
+.cart-row button{margin:0;padding:7px;background:#e65100;color:white;border:0;border-radius:7px;font-weight:bold}
+.cart-row span{text-align:center}
+button{background:#e65100;color:white;border:0;border-radius:9px;padding:12px 16px;margin:7px;font-size:15px;font-weight:bold;cursor:pointer}
+.secondary{background:#777}
+.summary{background:#fff8ed;padding:14px;border-radius:12px;margin-top:18px}
+.empty{padding:25px 10px;color:#777}
+.bottom-nav{position:fixed;z-index:25;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid #ead5c5;box-shadow:0 -3px 14px #00000018;padding:7px 10px calc(7px + env(safe-area-inset-bottom))}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#6b3a20;text-decoration:none;font-size:12px;font-weight:bold;padding:5px}
+.bottom-nav .nav-icon{font-size:23px;line-height:1.1}
+.bottom-nav a.active{color:#e65100}
+@media(max-width:480px){.cart-row{grid-template-columns:minmax(0,1fr) 32px 22px 32px 55px;font-size:13px}.cart-row button{padding:6px}}
+</style>
+</head>
+<body>
+<header><h1>🛒 My Cart</h1></header>
+<main>
+<h2>Your Selected Food Items</h2>
+<div id="cart-items"></div>
+<div class="summary">
+<p>Food Total: ₹<span id="food-total">0</span></p>
+<p>Delivery Charge: ₹<span id="delivery-charge">0</span></p>
+<h2>Grand Total: ₹<span id="grand-total">0</span></h2>
+</div>
+<button onclick="location.href='menu.html#cart'">Proceed to Checkout</button>
+<button class="secondary" onclick="location.href='menu.html'">Continue Shopping</button>
+</main>
+<nav class="bottom-nav" aria-label="Customer navigation">
+<a href="cart.html" class="active"><span class="nav-icon">🛒</span><span>My Cart</span></a>
+<a href="my-order.html"><span class="nav-icon">📦</span><span>My Orders</span></a>
+</nav>
+<script>
+const DELIVERY_CHARGE=25;
+let cart=[];
+try{
+const saved=JSON.parse(localStorage.getItem('rsFoodCart')||'[]');
+if(Array.isArray(saved)){
+cart=saved.filter(item=>item&&typeof item.name==='string'&&Number(item.price)>0&&Number(item.quantity)>0);
+}
+}catch(error){cart=[];}
+
+function saveCart(){
+localStorage.setItem('rsFoodCart',JSON.stringify(cart));
+renderCart();
+}
+
+function changeQuantity(index,change){
+if(!cart[index])return;
+cart[index].quantity=Number(cart[index].quantity)+change;
+if(cart[index].quantity<=0)cart.splice(index,1);
+saveCart();
+}
+
+function clearCart(){
+cart=[];
+saveCart();
+}
+
+function renderCart(){
+const box=document.getElementById('cart-items');
+let foodTotal=0;
+
+if(!cart.length){
+box.innerHTML='<div class="empty"><div style="font-size:48px">🛒</div><h3>Your cart is empty</h3><p>Add delicious food from the menu.</p></div>';
+}else{
+box.innerHTML=cart.map((item,index)=>{
+const amount=Number(item.price)*Number(item.quantity);
+foodTotal+=amount;
+const safeName=String(item.name).replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]));
+return `<div class="cart-row"><b>${safeName}</b><button onclick="changeQuantity(${index},-1)">−</button><span>${item.quantity}</span><button onclick="changeQuantity(${index},1)">+</button><span>₹${amount}</span></div>`;
+}).join('');
+}
+
+document.getElementById('food-total').textContent=foodTotal;
+document.getElementById('delivery-charge').textContent=cart.length?DELIVERY_CHARGE:0;
+document.getElementById('grand-total').textContent=cart.length?foodTotal+DELIVERY_CHARGE:0;
+}
+renderCart();
+</script>
+</body>
+</html>
