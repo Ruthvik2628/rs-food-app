@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,9 +21,12 @@ button{
   font-weight:bold;cursor:pointer;
 }
 .topbar{
-  background:#e65100;color:white;padding:18px 16px;
-  display:flex;align-items:center;justify-content:space-between;
-  text-align:left;gap:10px;
+  background:#e65100;color:white;padding:16px;
+  display:flex;flex-direction:column;gap:14px;
+  text-align:left;
+}
+.topbar-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
 .location-info{display:flex;flex-direction:column;gap:5px}
 .location-info h2{font-size:19px;margin:0}
@@ -33,6 +35,16 @@ button{
   width:48px;height:48px;min-width:48px;border-radius:50%;
   background:white;color:#e65100;border:2px solid #ffcc80;
   font-size:25px;padding:0;margin:0;
+}
+.header-search{
+  display:flex;align-items:center;gap:9px;
+  background:white;border-radius:28px;padding:0 15px;
+  min-height:48px;box-shadow:0 3px 12px #00000018;
+}
+.header-search span{font-size:19px;color:#777}
+.header-search input{
+  width:100%;min-width:0;border:0;outline:0;background:transparent;
+  color:#292929;font-size:15px;padding:13px 0;
 }
 .notice{color:#a34200;font-weight:bold;line-height:1.6;margin:18px}
 .actions{margin:12px}
@@ -128,11 +140,20 @@ button{
 <body>
 
 <header class="topbar">
-  <div class="location-info">
-    <h2>📍 Hassan, Karnataka</h2>
-    <p>India</p>
+  <div class="topbar-row">
+    <div class="location-info">
+      <h2>📍 Hassan, Karnataka</h2>
+      <p>India</p>
+    </div>
+    <button class="profile-icon" onclick="editProfile()" aria-label="Edit Profile">👤</button>
   </div>
-  <button class="profile-icon" onclick="editProfile()" aria-label="Edit Profile">👤</button>
+
+  <div class="header-search">
+    <span>🔍</span>
+    <input type="search" id="food-search"
+      placeholder="Search food or restaurant..."
+      oninput="searchFood()" aria-label="Search food or restaurant">
+  </div>
 </header>
 
 <p class="notice">
@@ -148,12 +169,6 @@ button{
 <p class="section-subtitle">Select your favourite restaurant or explore all food items.</p>
 
 <div class="hotel-grid" id="hotel-list"></div>
-
-<div class="search-container">
-  <input type="search" id="food-search" class="search-box"
-    placeholder="🔍 Search food or restaurant..."
-    oninput="searchFood()">
-</div>
 
 <section id="recommendation-box">
   <h2 id="recommendation-title">Recommended for you</h2>
@@ -173,6 +188,7 @@ button{
   <h3>Grand Total: ₹<span id="total">0</span></h3>
   <button onclick="clearCart()">Clear Cart</button>
   <hr>
+
   <h2>Delivery Details</h2>
   <input id="customer-name" placeholder="Your Name"><br><br>
   <input id="customer-phone" type="tel" placeholder="10 Digit Mobile Number"><br><br>
@@ -181,13 +197,16 @@ button{
   <p id="location-status"></p>
   <div id="map"></div>
   <br>
+
   <textarea id="customer-note" placeholder="Special Instructions (Optional)"></textarea>
   <br><br>
+
   <select id="payment-method">
     <option>Cash on Delivery</option>
     <option>UPI Payment</option>
   </select>
   <br><br>
+
   <button onclick="placeOrder()">Place Order</button>
 </section>
 
@@ -332,12 +351,10 @@ function searchFood(){
   renderMenu();
 }
 
-
 function renderMenu(){
   const query=$('food-search').value.trim().toLowerCase();
   const hotel=hotels.find(h=>h.id===selectedHotel);
 
-  // Search spelling variations and partial words
   const searchWords=query
     .replace(/[^a-z0-9\s]/g,' ')
     .split(/\s+/)
