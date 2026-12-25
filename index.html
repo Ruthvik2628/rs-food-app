@@ -7,6 +7,15 @@
 
 <title>RS Food Express - Welcome</title>
 
+<script>
+    // Check whether customer profile already exists
+    const savedProfile = localStorage.getItem("rsFoodCustomerProfile");
+
+    if (savedProfile) {
+        window.location.replace("menu.html");
+    }
+</script>
+
 <style>
 * {
     box-sizing: border-box;
