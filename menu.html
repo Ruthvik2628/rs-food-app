@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e65100">
 <title>RS Food - Menu</title>
+
 <style>
 :root{--orange:#e65100;--dark:#4b1d0d;--cream:#fff3e0;--green:#2e7d32}
 *{box-sizing:border-box}
@@ -54,6 +55,7 @@ button{background:var(--orange);color:white;border:0;border-radius:9px;padding:1
 }
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -148,32 +150,74 @@ let selectedHotel='all';
 let userAge=Number(localStorage.getItem('rsFoodCustomerAge'))||null;
 
 const hotels=[
-{id:'all',name:'All Restaurants',info:'See every item'},
-{id:'rs',name:'RS Food Kitchen',info:'Biryani & kabab'},
-{id:'nawabi',name:'Nawabi Biryani House',info:'Kushka specials'},
-{id:'green',name:'Green Bowl Healthy Cafe',info:'Healthy food'},
-{id:'rotti',name:'Rotti Corner',info:'Rotti & curry'}
+{id:'all',name:'All Restaurants',info:'Explore every food item'},
+{id:'rs',name:'RS Food Kitchen',info:'South Indian tiffin & meals'},
+{id:'nawabi',name:'Nawabi Biryani House',info:'Biryani & special starters'},
+{id:'green',name:'Green Bowl Healthy Cafe',info:'Healthy bowls & protein food'},
+{id:'rotti',name:'Rotti Corner',info:'Rotti, dosa & homestyle food'}
 ];
 
 const menuItems=[
-{hotel:'rs',name:'Chicken Biriyani - Half',price:70,desc:'Aromatic chicken biriyani',img:'images/codex-clipboard-c5c230b0-cbdf-4f91-9044-a252f3427fc3.jpg'},
-{hotel:'rs',name:'Chicken Biriyani - Full',price:130,desc:'Full portion chicken biriyani',img:'images/codex-clipboard-c5c230b0-cbdf-4f91-9044-a252f3427fc3.jpg'},
-{hotel:'rs',name:'Chicken Kabab - 5 Pieces',price:70,desc:'Crispy chicken kabab',img:'images/codex-clipboard-30d73d60-d39b-479f-a2ad-89f0de6a4a4a.jpg'},
-{hotel:'rs',name:'Chicken Kabab - 10 Pieces',price:140,desc:'Perfect for sharing',img:'images/codex-clipboard-30d73d60-d39b-479f-a2ad-89f0de6a4a4a.jpg'},
-{hotel:'nawabi',name:'Kushka Motte',price:80,desc:'Kushka rice with egg',img:'images/codex-clipboard-07b8f562-492f-4c5a-ab50-2f9959bf9c38.jpg'},
-{hotel:'nawabi',name:'Kushka Kabab',price:130,desc:'Kushka with kabab',img:'images/codex-clipboard-3f2f8672-bc84-4041-9f2c-cf9968f870bf.jpg'},
-{hotel:'nawabi',name:'Kushka',price:70,desc:'Hyderabadi-style spiced rice',img:'images/codex-clipboard-34d39269-68cd-463f-816a-1b8313839814.jpg'},
-{hotel:'rotti',name:'Roti',price:20,desc:'Fresh tawa roti',emoji:'🫓'},
-{hotel:'rotti',name:'Chapathi',price:15,desc:'Soft home-style chapathi',emoji:'🥙'},
-{hotel:'rotti',name:'Parotta (2) with Liver Gojju',price:70,desc:'Flaky parotta with liver gravy',img:'images/codex-clipboard-c23e4f4f-685a-4224-97dc-1ebc10149455.png'},
-{hotel:'rotti',name:'Rotti (3) with Liver Gojju',price:70,desc:'Three rottis with rich liver gojju',img:'images/codex-clipboard-323c8c5e-a855-4126-b41b-121a44ab013f.png'},
-{hotel:'green',name:'Healthy Veg Meal',price:110,desc:'Balanced rice, dal and vegetables',emoji:'🥗',healthy:true},
-{hotel:'green',name:'Grilled Chicken Salad',price:130,desc:'Protein-rich grilled chicken with fresh salad',emoji:'🥙',healthy:true},
-{hotel:'green',name:'Fruit Bowl',price:80,desc:'Fresh seasonal fruit bowl',emoji:'🍎',healthy:true},
-{hotel:'green',name:'Sprouts & Veg Bowl',price:90,desc:'Light and filling sprouts bowl',emoji:'🥦',healthy:true},
-{hotel:'green',name:'Fresh Lime Water',price:25,desc:'Refreshing lemon drink',emoji:'🍋',healthy:true},
-{hotel:'all',name:'Bisleri Water - ₹10',price:10,desc:'Drinking water',emoji:'💧'},
-{hotel:'all',name:'Bisleri Water - ₹20',price:20,desc:'Drinking water',emoji:'💧'}
+
+/* RS FOOD KITCHEN */
+{hotel:'rs',name:'Idli (2 Pieces)',price:25,desc:'Soft steamed idlis with sambar and chutney',emoji:'🍘',healthy:true},
+{hotel:'rs',name:'Masala Dosa',price:45,desc:'Crispy dosa with potato masala',emoji:'🥞'},
+{hotel:'rs',name:'Set Dosa (3 Pieces)',price:40,desc:'Soft fluffy dosas with vegetable sagu',emoji:'🥞'},
+{hotel:'rs',name:'Ragi Dosa',price:45,desc:'Finger millet dosa with chutney',emoji:'🥞',healthy:true},
+{hotel:'rs',name:'Vegetable Upma',price:35,desc:'Warm semolina upma with vegetables',emoji:'🥣',healthy:true},
+{hotel:'rs',name:'Avalakki Bath',price:35,desc:'Karnataka-style seasoned poha',emoji:'🥣',healthy:true},
+{hotel:'rs',name:'Pongal',price:40,desc:'Soft rice and moong dal pongal',emoji:'🍲',healthy:true},
+{hotel:'rs',name:'Mini South Indian Meals',price:80,desc:'Rice, sambar, rasam, palya and curd',emoji:'🍱',healthy:true},
+{hotel:'rs',name:'Paneer Rice Bowl',price:95,desc:'Rice with tasty paneer and vegetables',emoji:'🍚',healthy:true},
+{hotel:'rs',name:'Egg Bhurji',price:55,desc:'Freshly cooked masala scrambled eggs',emoji:'🍳'},
+{hotel:'rs',name:'Sprouted Moong Sundal',price:40,desc:'Protein-rich sprouts with coconut and spices',emoji:'🥗',healthy:true},
+{hotel:'rs',name:'Curd Rice',price:45,desc:'Cooling curd rice with mild seasoning',emoji:'🍚',healthy:true},
+
+/* NAWABI BIRYANI HOUSE */
+{hotel:'nawabi',name:'Chicken Dum Biryani - Mini',price:90,desc:'Small portion of aromatic dum biryani',emoji:'🍛'},
+{hotel:'nawabi',name:'Chicken Dum Biryani - Regular',price:130,desc:'Fragrant rice with tender chicken',emoji:'🍛'},
+{hotel:'nawabi',name:'Egg Biryani',price:85,desc:'Spiced biryani rice with boiled eggs',emoji:'🍛'},
+{hotel:'nawabi',name:'Paneer Biryani',price:100,desc:'Aromatic biryani with paneer cubes',emoji:'🍛',healthy:true},
+{hotel:'nawabi',name:'Jeera Rice',price:55,desc:'Light cumin-flavoured rice',emoji:'🍚'},
+{hotel:'nawabi',name:'Chicken 65 - Small',price:90,desc:'Spicy South Indian chicken starter',emoji:'🍗'},
+{hotel:'nawabi',name:'Pepper Chicken - Small',price:100,desc:'Chicken tossed with black pepper',emoji:'🍗'},
+{hotel:'nawabi',name:'Boiled Egg Masala (2)',price:40,desc:'Two eggs in homestyle masala',emoji:'🥚'},
+{hotel:'nawabi',name:'Chicken Soup',price:50,desc:'Warm light chicken soup',emoji:'🍲'},
+{hotel:'nawabi',name:'Veg Pulao',price:75,desc:'Mildly spiced rice with vegetables',emoji:'🍚',healthy:true},
+{hotel:'nawabi',name:'Kushka with Raita',price:55,desc:'Flavoured rice served with cooling raita',emoji:'🍚'},
+{hotel:'nawabi',name:'Egg Dosa',price:50,desc:'Dosa topped with egg and light spices',emoji:'🥞'},
+
+/* GREEN BOWL HEALTHY CAFE */
+{hotel:'green',name:'Sprouts Protein Bowl',price:65,desc:'Moong sprouts, cucumber, carrot and lemon',emoji:'🥗',healthy:true},
+{hotel:'green',name:'Chana Salad Bowl',price:65,desc:'Boiled chickpeas with fresh vegetables',emoji:'🥗',healthy:true},
+{hotel:'green',name:'Paneer Protein Bowl',price:110,desc:'Paneer, brown rice and crunchy vegetables',emoji:'🥗',healthy:true},
+{hotel:'green',name:'Grilled Chicken Salad',price:125,desc:'Grilled chicken with fresh salad greens',emoji:'🥙',healthy:true},
+{hotel:'green',name:'Oats Vegetable Upma',price:50,desc:'Oats cooked with vegetables and mild spices',emoji:'🥣',healthy:true},
+{hotel:'green',name:'Ragi Malt',price:30,desc:'Traditional finger millet drink',emoji:'🥛',healthy:true},
+{hotel:'green',name:'Fruit Bowl',price:55,desc:'Seasonal fresh-cut fruits',emoji:'🍎',healthy:true},
+{hotel:'green',name:'Banana Peanut Smoothie',price:60,desc:'Banana blended with peanut and milk',emoji:'🥤',healthy:true},
+{hotel:'green',name:'Vegetable Sandwich',price:55,desc:'Whole-wheat bread with fresh vegetables',emoji:'🥪',healthy:true},
+{hotel:'green',name:'Moong Dal Chilla (2)',price:60,desc:'Protein-rich savoury green gram pancakes',emoji:'🥞',healthy:true},
+{hotel:'green',name:'Brown Rice Veg Bowl',price:85,desc:'Brown rice with seasonal vegetables',emoji:'🍲',healthy:true},
+{hotel:'green',name:'Fresh Lime Water',price:20,desc:'Fresh lime drink with a little salt',emoji:'🍋',healthy:true},
+
+/* ROTTI CORNER */
+{hotel:'rotti',name:'Akki Rotti (2)',price:45,desc:'Traditional rice flour rotti with chutney',emoji:'🫓',healthy:true},
+{hotel:'rotti',name:'Ragi Rotti (2)',price:50,desc:'Finger millet rotti with onion and herbs',emoji:'🫓',healthy:true},
+{hotel:'rotti',name:'Jowar Rotti (2)',price:50,desc:'Soft jowar rotti with chutney',emoji:'🫓',healthy:true},
+{hotel:'rotti',name:'Chapathi (2) with Dal',price:55,desc:'Two chapathis with homestyle dal',emoji:'🫓',healthy:true},
+{hotel:'rotti',name:'Phulka (3) with Veg Curry',price:65,desc:'Oil-light phulkas with vegetable curry',emoji:'🫓',healthy:true},
+{hotel:'rotti',name:'Poori (2) with Sagu',price:45,desc:'Poori served with potato vegetable sagu',emoji:'🍽️'},
+{hotel:'rotti',name:'Mangalore Buns (2)',price:40,desc:'Soft mildly sweet banana buns',emoji:'🍞'},
+{hotel:'rotti',name:'Neer Dosa (3)',price:45,desc:'Thin soft rice crepes with chutney',emoji:'🥞',healthy:true},
+{hotel:'rotti',name:'Vegetable Sagu',price:35,desc:'Mixed vegetable curry with fresh spices',emoji:'🍲',healthy:true},
+{hotel:'rotti',name:'Palak Dal',price:45,desc:'Spinach and lentil curry',emoji:'🥬',healthy:true},
+{hotel:'rotti',name:'Egg Curry',price:65,desc:'Boiled eggs in homestyle curry',emoji:'🍛'},
+{hotel:'rotti',name:'Rotti Meal',price:85,desc:'Two jowar rottis, palya, dal and salad',emoji:'🍱',healthy:true},
+
+/* COMMON ADD-ONS */
+{hotel:'all',name:'Packaged Water - 500 ml',price:10,desc:'Sealed drinking water',emoji:'💧'},
+{hotel:'all',name:'Packaged Water - 1 Litre',price:20,desc:'Sealed drinking water',emoji:'💧'}
 ];
 
 const $=id=>document.getElementById(id);
@@ -244,7 +288,7 @@ const hotel=hotels.find(h=>h.id===selectedHotel);
 const list=selectedHotel==='all'?menuItems:menuItems.filter(i=>i.hotel===selectedHotel||i.hotel==='all');
 
 $('menu-title').textContent=hotel.name+' Menu';
-$('menu-note').textContent=selectedHotel==='green'?'Healthy Food: lighter choices with fresh ingredients.':'Tap Add to Cart to build your order.';
+$('menu-note').textContent=selectedHotel==='green'?'Healthy Food: fresh, balanced and protein-rich choices.':selectedHotel==='rs'?'Breakfast, tiffin and homestyle favourites.':selectedHotel==='nawabi'?'Special biryani, rice and starter choices.':selectedHotel==='rotti'?'Traditional Karnataka rotti, dosa and curry varieties.':'Choose your favourite food and tap Add to Cart.';
 
 $('menu-items').innerHTML=list.map(i=>{
 const index=menuItems.indexOf(i);
@@ -263,13 +307,13 @@ let picks,message;
 
 if(userAge<=12){
 message='Light and nutritious choices for young customers.';
-picks=['Fruit Bowl','Healthy Veg Meal','Fresh Lime Water'];
+picks=['Fruit Bowl','Sprouts Protein Bowl','Ragi Malt'];
 }else if(userAge>=55){
 message='We recommend lighter, balanced and less-oily choices.';
-picks=['Healthy Veg Meal','Sprouts & Veg Bowl','Fruit Bowl'];
+picks=['Sprouts Protein Bowl','Brown Rice Veg Bowl','Fruit Bowl'];
 }else{
 message='Popular food choices and healthy options selected for you.';
-picks=['Chicken Biriyani - Full','Grilled Chicken Salad','Kushka Kabab'];
+picks=['Chicken Dum Biryani - Regular','Grilled Chicken Salad','Paneer Protein Bowl'];
 }
 
 $('recommendation-title').textContent=`Recommended for age ${userAge}`;
