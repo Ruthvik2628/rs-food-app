@@ -68,6 +68,15 @@ button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16
 .modal-card{width:95%;max-width:430px;background:white;border-radius:15px;padding:25px 15px}
 .hidden{display:none!important}
 #toast{position:fixed;z-index:30;bottom:25px;left:50%;transform:translateX(-50%);background:#333;color:white;padding:13px 18px;border-radius:9px;max-width:90%}
+
+/* Fixed bottom navigation */
+.bottom-nav{position:fixed;z-index:25;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid #ead5c5;box-shadow:0 -3px 14px #00000018;padding:7px 10px calc(7px + env(safe-area-inset-bottom))}
+.bottom-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#6b3a20;text-decoration:none;font-size:12px;font-weight:bold;padding:5px}
+.bottom-nav .nav-icon{font-size:23px;line-height:1.1}
+.bottom-nav a.active{color:#e65100}
+.bottom-nav .cart-count{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#e65100;color:white;font-size:10px;margin-left:3px}
+body{padding-bottom:78px}
+
 @media(max-width:550px){.food-item{width:100%;max-width:340px}.hotel-button{font-size:13px}.cart-row{grid-template-columns:1fr 32px 22px 32px 55px;font-size:14px}}
 @media(max-width:420px){.festival-banner{padding:18px 14px}.festival-banner:after{right:10px;font-size:42px}.festival-banner p{font-size:13px}}
 </style>
@@ -94,7 +103,7 @@ button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16
 <section id="recommendation-box"><h2 id="recommendation-title">Recommended for you</h2><p id="recommendation-text"></p><div id="recommendation-items"></div></section>
 <section class="search-results"><h2 class="section-title" id="menu-title">All Restaurants Menu</h2><p id="menu-note"></p><div id="menu-items"></div></section>
 <p class="notice">Orders accepted from 6:00 PM to 11:00 PM only.<br>Minimum food order value: ₹100</p>
-<div class="actions"><button onclick="location.href='my-order.html'">My Order</button></div>
+
 <section id="cart">
 <h2>My Cart</h2><div id="cart-items">Cart empty</div>
 <p>Food Total: ₹<span id="food-total">0</span></p>
@@ -112,6 +121,10 @@ button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16
 <button onclick="placeOrder()">Place Order</button>
 </section>
 <div id="toast" class="hidden"></div>
+<nav class="bottom-nav" aria-label="Customer navigation">
+<a href="cart.html" id="cart-nav-link"><span class="nav-icon">🛒</span><span>My Cart <span class="cart-count" id="nav-cart-count">0</span></span></a>
+<a href="my-order.html"><span class="nav-icon">📦</span><span>My Orders</span></a>
+</nav>
 <div id="age-box" class="modal hidden"><div class="modal-card">
 <h2>Enter Your Age</h2><p>We will recommend suitable food for you.</p>
 <input id="customer-age" type="number" min="1" max="120" placeholder="Your Age">
@@ -132,6 +145,10 @@ button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16
 <script>
 const deliveryCharge=25;
 let cart=[];
+try{
+const savedCart=JSON.parse(localStorage.getItem('rsFoodCart')||'[]');
+if(Array.isArray(savedCart))cart=savedCart.filter(x=>x&&typeof x.name==='string'&&Number(x.price)>0&&Number(x.quantity)>0);
+}catch(e){cart=[];}
 let selectedHotel='all';
 let selectedCategory='all';
 let selectedFoodType='all';
@@ -200,6 +217,7 @@ window.toastTimer=setTimeout(()=>box.classList.add('hidden'),3000);
 function isAvailable(item){
 return foodAvailability[item.name]!==false;
 }
+
 
 function getSavedProfile(){
 try{return JSON.parse(localStorage.getItem('rsFoodCustomerProfile'))||{}}
@@ -418,6 +436,9 @@ renderCart();
 }
 
 function renderCart(){
+localStorage.setItem('rsFoodCart',JSON.stringify(cart));
+const navCount=$('nav-cart-count');
+if(navCount)navCount.textContent=cart.reduce((sum,item)=>sum+Number(item.quantity||0),0);
 let foodTotal=0;
 const html=cart.map((item,index)=>{
 const amount=item.price*item.quantity;
@@ -492,7 +513,6 @@ $('map').innerHTML=`<iframe title="Delivery location" src="https://www.google.co
 status.textContent='Location permission denied. Enter address manually.';
 },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
 }
-</script>
 
 <script>
 async function placeOrder(){
