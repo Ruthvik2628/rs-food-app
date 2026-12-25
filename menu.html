@@ -572,65 +572,64 @@ function chooseHotel(id){
 
 /* SEARCH FOOD AND RESTAURANT */
 function searchFood(){
-  renderMenu();
-}
 
-function renderMenu(){
-  const hotel=hotels.find(h=>h.id===selectedHotel);
-  const query=$('food-search').value.trim().toLowerCase();
+  const query = $('food-search').value
+    .trim()
+    .toLowerCase();
 
-  let list=selectedHotel==='all'
-    ?menuItems
-    :menuItems.filter(i=>i.hotel===selectedHotel);
+  let results = menuItems;
 
-  if(query){
-    list=list.filter(item=>{
-      const restaurant=hotels.find(h=>h.id===item.hotel);
-      return item.name.toLowerCase().includes(query)
-        || item.desc.toLowerCase().includes(query)
-        || restaurant.name.toLowerCase().includes(query);
+  if(query !== ""){
+    results = menuItems.filter(item => {
+
+      const restaurant = hotels.find(
+        h => h.id === item.hotel
+      );
+
+      return (
+        item.name.toLowerCase().includes(query) ||
+        item.desc.toLowerCase().includes(query) ||
+        restaurant.name.toLowerCase().includes(query)
+      );
+
     });
   }
 
-  $('menu-title').textContent=query
-    ?'Search Results'
-    :hotel.name+' Menu';
+  $('menu-title').textContent =
+    query ? 'Search Results' : 'All Restaurants Menu';
 
-  $('menu-note').textContent=query
-    ?list.length+' food item(s) found'
-    :selectedHotel==='fruit'
-    ?'Fresh seasonal fruits, fruit bowls and natural juices.'
-    :selectedHotel==='green'
-    ?'Healthy bowls and protein-rich food choices.'
-    :'Choose your favourite food and tap Add to Cart.';
+  $('menu-note').textContent =
+    query ? results.length + ' items found' : '';
 
-  $('menu-items').innerHTML=list.map(i=>{
-    const index=menuItems.indexOf(i);
-    const column=(index%5)+1;
-    const row=Math.floor(index/5);
-    const x=column*20;
-    const y=row*25;
+  $('menu-items').innerHTML = results.map(item => {
+
+    const index = menuItems.indexOf(item);
 
     return `
       <article class="food-item">
+
         <div class="food-photo"
-          style="background-position:${x}% ${y}%">
+          style="background-position:${((index%5)+1)*20}% ${Math.floor(index/5)*25}%">
         </div>
 
-        <h3>${i.name} — ₹${i.price}</h3>
-        <p>${i.desc}</p>
+        <h3>${item.name} — ₹${item.price}</h3>
 
-        ${i.healthy
-          ?'<span class="tag">HEALTHY CHOICE</span><br>'
-          :''
+        <p>${item.desc}</p>
+
+        ${item.healthy
+          ? '<span class="tag">HEALTHY CHOICE</span><br>'
+          : ''
         }
 
         <button onclick="addToCartByIndex(${index})">
           Add to Cart
         </button>
+
       </article>
     `;
+
   }).join('') || '<p>No food items found.</p>';
+
 }
 
 function renderRecommendations(){
