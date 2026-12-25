@@ -426,6 +426,7 @@ const orders=Object.entries(data).sort(function(a,b){
 return Number(b[1].createdAt||0)-Number(a[1].createdAt||0);
 });
 
+let html='';
 
 orders.forEach(function(entry){
 const orderKey=entry[0];
