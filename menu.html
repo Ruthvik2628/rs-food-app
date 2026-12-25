@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e65100">
 <title>RS Food - Menu</title>
+
 <style>
 :root{--orange:#e65100;--dark:#4b1d0d;--cream:#fff3e0;--green:#2e7d32}
 *{box-sizing:border-box}
@@ -54,6 +55,7 @@ button{background:var(--orange);color:white;border:0;border-radius:9px;padding:1
 }
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -73,7 +75,7 @@ Minimum food order value: ₹100
 </div>
 
 <h2 class="section-title">Choose Your Restaurant</h2>
-<p class="section-subtitle">Four local food choices are available in one app.</p>
+<p class="section-subtitle">Five local food choices are available in one app, including a fresh and healthy fruit stall.</p>
 <div class="hotel-grid" id="hotel-list"></div>
 
 <section id="recommendation-box">
@@ -93,19 +95,25 @@ Minimum food order value: ₹100
 <p>Delivery Charge: ₹<span id="delivery-charge">25</span></p>
 <h3>Grand Total: ₹<span id="total">0</span></h3>
 <button onclick="clearCart()">Clear Cart</button>
+
 <hr>
 <h2>Delivery Details</h2>
+
 <input id="customer-name" placeholder="Your Name"><br><br>
 <input id="customer-phone" type="tel" placeholder="Phone Number"><br><br>
 <input id="customer-location" placeholder="Delivery location / address"><br><br>
+
 <button onclick="getCurrentLocation()">Use My Current Location</button>
 <p id="location-status"></p>
 <div id="map"></div>
+
 <textarea id="customer-note" placeholder="Special instruction (optional)"></textarea><br><br>
+
 <select id="payment-method">
 <option>Cash on Delivery</option>
 <option>UPI Payment</option>
 </select><br><br>
+
 <button onclick="placeOrder()">Place Order</button>
 </section>
 
@@ -146,7 +154,8 @@ const hotels=[
 {id:'rs',name:'RS Food Kitchen',info:'South Indian tiffin & meals'},
 {id:'nawabi',name:'Nawabi Biryani House',info:'Biryani & special starters'},
 {id:'green',name:'Green Bowl Healthy Cafe',info:'Healthy bowls & protein food'},
-{id:'rotti',name:'Rotti Corner',info:'Rotti, dosa & homestyle food'}
+{id:'rotti',name:'Rotti Corner',info:'Rotti, dosa & homestyle food'},
+{id:'fruit',name:'Healthy Fruit Stall',info:'Fresh fruits, bowls & juices'}
 ];
 
 const menuItems=[
@@ -176,36 +185,46 @@ const menuItems=[
 {hotel:'rotti',name:'Ragi Rotti (2)',price:50,desc:'Finger millet rotti with onion and herbs',emoji:'🫓',healthy:true},
 {hotel:'rotti',name:'Jowar Rotti (2)',price:50,desc:'Soft jowar rotti with chutney',emoji:'🫓',healthy:true},
 {hotel:'rotti',name:'Chapathi (2) with Dal',price:55,desc:'Two chapathis with homestyle dal',emoji:'🫓',healthy:true},
-{hotel:'rotti',name:'Neer Dosa (3)',price:45,desc:'Thin soft rice crepes with chutney',emoji:'🥞',healthy:true}
+{hotel:'rotti',name:'Neer Dosa (3)',price:45,desc:'Thin soft rice crepes with chutney',emoji:'🥞',healthy:true},
+
+/* HEALTHY FRUIT STALL - 5 ITEMS */
+{hotel:'fruit',name:'Watermelon Juice',price:35,desc:'Fresh watermelon juice, served chilled',emoji:'🍉',healthy:true},
+{hotel:'fruit',name:'Mixed Fruit Salad',price:60,desc:'Seasonal apple, papaya, banana and grapes',emoji:'🍇',healthy:true},
+{hotel:'fruit',name:'Papaya Fruit Bowl',price:45,desc:'Fresh ripe papaya pieces',emoji:'🍈',healthy:true},
+{hotel:'fruit',name:'Pomegranate Juice',price:55,desc:'Fresh pomegranate juice',emoji:'🥤',healthy:true},
+{hotel:'fruit',name:'Apple Banana Bowl',price:50,desc:'Fresh apple and banana slices',emoji:'🍎',healthy:true}
 ];
 
-/* FOOD PHOTOS */
+// 25 DISTINCT FOOD PHOTO URLS
 const foodPhotos={
 'Idli (2 Pieces)':'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=640&q=80',
 'Masala Dosa':'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=640&q=80',
-'Ragi Dosa':'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=640&q=80',
-'Mini South Indian Meals':'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=640&q=80',
+'Ragi Dosa':'https://images.unsplash.com/photo-1630383249896-424e482df921?auto=format&fit=crop&w=640&q=80',
+'Mini South Indian Meals':'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=640&q=80',
 'Sprouted Moong Sundal':'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=640&q=80',
-'Chicken Dum Biryani - Mini':'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=640&q=80',
-'Chicken Dum Biryani - Regular':'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=640&q=80',
+'Chicken Dum Biryani - Mini':'https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=640&q=80',
+'Chicken Dum Biryani - Regular':'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=640&q=80',
 'Egg Biryani':'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=640&q=80',
 'Chicken 65 - Small':'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=640&q=80',
-'Veg Pulao':'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=640&q=80',
-'Sprouts Protein Bowl':'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=640&q=80',
-'Chana Salad Bowl':'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=640&q=80',
-'Grilled Chicken Salad':'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=640&q=80',
-'Fruit Bowl':'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=640&q=80',
+'Veg Pulao':'https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=640&q=80',
+'Sprouts Protein Bowl':'https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=640&q=80',
+'Chana Salad Bowl':'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=640&q=80',
+'Grilled Chicken Salad':'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=640&q=80',
+'Fruit Bowl':'https://images.unsplash.com/photo-1518843875459-f738682238a6?auto=format&fit=crop&w=640&q=80',
 'Banana Peanut Smoothie':'https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=640&q=80',
-'Akki Rotti (2)':'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=640&q=80',
-'Ragi Rotti (2)':'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=640&q=80',
-'Jowar Rotti (2)':'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=640&q=80',
-'Chapathi (2) with Dal':'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=640&q=80',
-'Neer Dosa (3)':'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=640&q=80'
+'Akki Rotti (2)':'https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=640&q=80',
+'Ragi Rotti (2)':'https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=640&q=80',
+'Jowar Rotti (2)':'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=640&q=80',
+'Chapathi (2) with Dal':'https://images.unsplash.com/photo-1626500155537-93690c24099e?auto=format&fit=crop&w=640&q=80',
+'Neer Dosa (3)':'https://images.unsplash.com/photo-1610192244261-5174a99f77c0?auto=format&fit=crop&w=640&q=80',
+'Watermelon Juice':'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=640&q=80&sat=-10',
+'Mixed Fruit Salad':'https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=640&q=80',
+'Papaya Fruit Bowl':'https://images.unsplash.com/photo-1519996529931-28324d7a630e?auto=format&fit=crop&w=640&q=80',
+'Pomegranate Juice':'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=640&q=80',
+'Apple Banana Bowl':'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=640&q=80'
 };
 
-menuItems.forEach(item=>{
-item.img=foodPhotos[item.name]||'';
-});
+menuItems.forEach(item=>{item.img=foodPhotos[item.name]||'';});
 
 const $=id=>document.getElementById(id);
 const customerName=$('customer-name');
@@ -272,16 +291,15 @@ $('menu-title').scrollIntoView({behavior:'smooth'});
 
 function renderMenu(){
 const hotel=hotels.find(h=>h.id===selectedHotel);
-const list=selectedHotel==='all'?menuItems:menuItems.filter(i=>i.hotel===selectedHotel);
+const list=selectedHotel==='all'?menuItems:menuItems.filter(i=>i.hotel===selectedHotel||i.hotel==='all');
 
 $('menu-title').textContent=hotel.name+' Menu';
-$('menu-note').textContent=selectedHotel==='green'?'Healthy Food: fresh, balanced and protein-rich choices.':selectedHotel==='rs'?'Breakfast, tiffin and homestyle favourites.':selectedHotel==='nawabi'?'Special biryani, rice and starter choices.':selectedHotel==='rotti'?'Traditional Karnataka rotti, dosa and curry varieties.':'Choose your favourite food and tap Add to Cart.';
+$('menu-note').textContent=selectedHotel==='green'?'Healthy Food: fresh, balanced and protein-rich choices.':selectedHotel==='fruit'?'Fresh seasonal fruits, fruit bowls and natural juices.':selectedHotel==='rs'?'Breakfast, tiffin and homestyle favourites.':selectedHotel==='nawabi'?'Special biryani, rice and starter choices.':selectedHotel==='rotti'?'Traditional Karnataka rotti, dosa and curry varieties.':'Choose your favourite food and tap Add to Cart.';
 
 $('menu-items').innerHTML=list.map(i=>{
 const index=menuItems.indexOf(i);
 return `<article class="food-item">
-${i.img?`<img src="${i.img}" alt="${i.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`:''}
-<div class="food-emoji" style="display:${i.img?'none':'flex'}">${i.emoji}</div>
+${i.img?`<img src="${i.img}" alt="${i.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`:''}<div class="food-emoji" style="display:${i.img?'none':'flex'}">${i.emoji}</div>
 <h3>${i.name} — ₹${i.price}</h3>
 <p>${i.desc}</p>
 ${i.healthy?'<span class="tag">HEALTHY CHOICE</span><br>':''}
