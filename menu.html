@@ -332,47 +332,86 @@ function searchFood(){
   renderMenu();
 }
 
+
 function renderMenu(){
   const query=$('food-search').value.trim().toLowerCase();
   const hotel=hotels.find(h=>h.id===selectedHotel);
 
-  // Selected hotel items only. No other restaurant items are included.
-  let list=menuItems.filter(item=>{
-    const matchesHotel=selectedHotel==='all'||item.hotel===selectedHotel;
+  // Search spelling variations and partial words
+  const searchWords=query
+    .replace(/[^a-z0-9\s]/g,' ')
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const aliases={
+    biriyani:'biryani',
+    biryani:'biryani',
+    chiken:'chicken',
+    chikn:'chicken',
+    dosa:'dosa',
+    dosai:'dosa',
+    idly:'idli',
+    idli:'idli',
+    juice:'juice',
+    fruits:'fruit',
+    fruitsalad:'fruit',
+    roti:'rotti',
+    rotti:'rotti'
+  };
+
+  const normalize=text=>text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g,' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(word=>aliases[word]||word);
+
+  const list=menuItems.filter(item=>{
+    const matchesHotel=
+      selectedHotel==='all'||item.hotel===selectedHotel;
+
     const restaurant=hotels.find(h=>h.id===item.hotel);
-    const matchesSearch=!query||
-      item.name.toLowerCase().includes(query)||
-      item.desc.toLowerCase().includes(query)||
-      restaurant.name.toLowerCase().includes(query);
-    return matchesHotel&&matchesSearch;
+
+    const searchable=normalize(
+      item.name+' '+item.desc+' '+restaurant.name
+    );
+
+    const matchesSearch=searchWords.every(word=>{
+      const target=aliases[word]||word;
+      return searchable.some(value=>
+        value.includes(target)||target.includes(value)
+      );
+    });
+
+    return matchesHotel&&(!query||matchesSearch);
   });
 
-  $('menu-title').textContent=query?'Search Results':hotel.name+' Menu';
-  $('menu-note').textContent=query
-    ?list.length+' items found'
-    :selectedHotel==='fruit'
-    ?'Fresh seasonal fruits, fruit bowls and natural juices.'
-    :selectedHotel==='green'
-    ?'Healthy bowls and protein-rich food choices.'
-    :'Choose your favourite food and tap Add to Cart.';
+  $('menu-title').textContent=
+    query?'Search Results':hotel.name+' Menu';
+
+  $('menu-note').textContent=
+    query?list.length+' items found':
+    'Choose your favourite food and tap Add to Cart.';
 
   $('menu-items').innerHTML=list.map(item=>{
     const index=menuItems.indexOf(item);
     const column=(index%5)+1;
     const row=Math.floor(index/5);
-    const x=column*20;
-    const y=row*25;
 
     return `
       <article class="food-item">
-        <div class="food-photo" style="background-position:${x}% ${y}%"></div>
+        <div class="food-photo"
+          style="background-position:${column*20}% ${row*25}%">
+        </div>
         <h3>${item.name} — ₹${item.price}</h3>
         <p>${item.desc}</p>
         ${item.healthy?'<span class="tag">HEALTHY CHOICE</span><br>':''}
-        <button onclick="addToCartByIndex(${index})">Add to Cart</button>
+        <button onclick="addToCartByIndex(${index})">
+          Add to Cart
+        </button>
       </article>
     `;
-  }).join('')||'<p>No food items found.</p>';
+  }).join('')||'<p>No items found. Try another spelling.</p>';
 }
 
 function renderRecommendations(){
