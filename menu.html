@@ -30,7 +30,7 @@ button{
   cursor:pointer;
 }
 
-/* TOP HEADER */
+/* HEADER */
 .topbar{
   background:#e65100;
   color:white;
@@ -72,6 +72,28 @@ button{
   margin:0;
 }
 
+/* SEARCH */
+.search-container{
+  width:92%;
+  max-width:650px;
+  margin:18px auto;
+}
+
+.search-box{
+  width:100%;
+  padding:15px 18px;
+  border:2px solid #ffcc80;
+  border-radius:30px;
+  font-size:16px;
+  outline:none;
+  background:white;
+  box-shadow:0 3px 12px #00000010;
+}
+
+.search-box:focus{
+  border-color:#e65100;
+}
+
 .notice{
   color:#a34200;
   font-weight:bold;
@@ -80,12 +102,6 @@ button{
 }
 
 .actions{margin:12px}
-
-.actions a{
-  color:#e65100;
-  font-weight:bold;
-  text-decoration:none;
-}
 
 .section-title{
   color:#4b1d0d;
@@ -287,7 +303,6 @@ button{
 }
 
 @media(max-width:550px){
-
   .food-item{
     width:100%;
     max-width:340px;
@@ -323,7 +338,6 @@ button{
 <body>
 
 <header class="topbar">
-
   <div class="location-info">
     <h2>📍 Hassan, Karnataka</h2>
     <p>India</p>
@@ -334,8 +348,17 @@ button{
           aria-label="Edit Profile">
     👤
   </button>
-
 </header>
+
+<!-- SEARCH BAR -->
+<div class="search-container">
+  <input
+    type="search"
+    id="food-search"
+    class="search-box"
+    placeholder="🔍 Search food or restaurant..."
+    oninput="searchFood()">
+</div>
 
 <p class="notice">
   Orders accepted from 6:00 PM to 11:00 PM only.<br>
@@ -347,7 +370,6 @@ button{
 </div>
 
 <h2 class="section-title">Choose Your Restaurant</h2>
-
 <p class="section-subtitle">
   Select your favourite restaurant or explore all food items.
 </p>
@@ -366,7 +388,6 @@ button{
 <div id="menu-items"></div>
 
 <section id="cart">
-
   <h2>My Cart</h2>
   <div id="cart-items">Cart empty</div>
 
@@ -389,9 +410,7 @@ button{
   <div id="map"></div>
 
   <br>
-
   <textarea id="customer-note" placeholder="Special Instructions (Optional)"></textarea>
-
   <br><br>
 
   <select id="payment-method">
@@ -400,9 +419,7 @@ button{
   </select>
 
   <br><br>
-
   <button onclick="placeOrder()">Place Order</button>
-
 </section>
 
 <div id="toast" class="hidden"></div>
@@ -448,36 +465,30 @@ const hotels=[
 ];
 
 const menuItems=[
-
-  /* RS FOOD KITCHEN */
   {hotel:'rs',name:'Idli (2 Pieces)',price:25,desc:'Soft steamed idlis with sambar and chutney',emoji:'🍘',healthy:true},
   {hotel:'rs',name:'Masala Dosa',price:45,desc:'Crispy dosa with potato masala',emoji:'🥞'},
   {hotel:'rs',name:'Ragi Dosa',price:45,desc:'Finger millet dosa with chutney',emoji:'🥞',healthy:true},
   {hotel:'rs',name:'Mini South Indian Meals',price:80,desc:'Rice, sambar, rasam, palya and curd',emoji:'🍱',healthy:true},
   {hotel:'rs',name:'Sprouted Moong Sundal',price:40,desc:'Protein-rich sprouts with coconut and spices',emoji:'🥗',healthy:true},
 
-  /* NAWABI BIRYANI HOUSE */
   {hotel:'nawabi',name:'Chicken Dum Biryani - Mini',price:90,desc:'Small portion of aromatic dum biryani',emoji:'🍛'},
   {hotel:'nawabi',name:'Chicken Dum Biryani - Regular',price:130,desc:'Fragrant rice with tender chicken',emoji:'🍛'},
   {hotel:'nawabi',name:'Egg Biryani',price:85,desc:'Spiced biryani rice with boiled eggs',emoji:'🍛'},
   {hotel:'nawabi',name:'Chicken 65 - Small',price:90,desc:'Spicy South Indian chicken starter',emoji:'🍗'},
   {hotel:'nawabi',name:'Veg Pulao',price:75,desc:'Mildly spiced rice with vegetables',emoji:'🍚',healthy:true},
 
-  /* GREEN BOWL HEALTHY CAFE */
   {hotel:'green',name:'Sprouts Protein Bowl',price:65,desc:'Moong sprouts, cucumber, carrot and lemon',emoji:'🥗',healthy:true},
   {hotel:'green',name:'Chana Salad Bowl',price:65,desc:'Boiled chickpeas with fresh vegetables',emoji:'🥗',healthy:true},
   {hotel:'green',name:'Grilled Chicken Salad',price:125,desc:'Grilled chicken with fresh salad greens',emoji:'🥙',healthy:true},
   {hotel:'green',name:'Fruit Bowl',price:55,desc:'Seasonal fresh-cut fruits',emoji:'🍎',healthy:true},
   {hotel:'green',name:'Banana Peanut Smoothie',price:60,desc:'Banana blended with peanut and milk',emoji:'🥤',healthy:true},
 
-  /* ROTTI CORNER */
   {hotel:'rotti',name:'Akki Rotti (2)',price:45,desc:'Traditional rice flour rotti with chutney',emoji:'🫓',healthy:true},
   {hotel:'rotti',name:'Ragi Rotti (2)',price:50,desc:'Finger millet rotti with onion and herbs',emoji:'🫓',healthy:true},
   {hotel:'rotti',name:'Jowar Rotti (2)',price:50,desc:'Jowar rotti with chutney',emoji:'🫓',healthy:true},
   {hotel:'rotti',name:'Chapathi (2) with Dal',price:55,desc:'Two chapathis with homestyle dal',emoji:'🫓',healthy:true},
   {hotel:'rotti',name:'Neer Dosa (3)',price:45,desc:'Thin soft rice crepes with chutney',emoji:'🥞',healthy:true},
 
-  /* HEALTHY FRUIT STALL */
   {hotel:'fruit',name:'Watermelon Juice',price:35,desc:'Fresh watermelon juice, served chilled',emoji:'🍉',healthy:true},
   {hotel:'fruit',name:'Mixed Fruit Salad',price:60,desc:'Seasonal apple, papaya, banana and grapes',emoji:'🍇',healthy:true},
   {hotel:'fruit',name:'Papaya Fruit Bowl',price:45,desc:'Fresh ripe papaya pieces',emoji:'🍈',healthy:true},
@@ -491,9 +502,7 @@ function toast(message){
   const box=$('toast');
   box.textContent=message;
   box.classList.remove('hidden');
-
   clearTimeout(window.toastTimer);
-
   window.toastTimer=setTimeout(()=>{
     box.classList.add('hidden');
   },3000);
@@ -509,7 +518,6 @@ function getSavedProfile(){
 
 function fillDeliveryDetails(){
   const p=getSavedProfile();
-
   $('customer-name').value=p.name||'';
   $('customer-phone').value=p.phone||'';
   $('customer-location').value=p.address||'';
@@ -536,9 +544,7 @@ function saveAge(){
   }
 
   userAge=age;
-
   localStorage.setItem('rsFoodCustomerAge',String(age));
-
   $('age-box').classList.add('hidden');
 
   renderHotels();
@@ -558,24 +564,41 @@ function renderHotels(){
 
 function chooseHotel(id){
   selectedHotel=id;
-
+  $('food-search').value='';
   renderHotels();
   renderMenu();
-
   $('menu-title').scrollIntoView({behavior:'smooth'});
+}
+
+/* SEARCH FOOD AND RESTAURANT */
+function searchFood(){
+  renderMenu();
 }
 
 function renderMenu(){
   const hotel=hotels.find(h=>h.id===selectedHotel);
+  const query=$('food-search').value.trim().toLowerCase();
 
-  const list=selectedHotel==='all'
+  let list=selectedHotel==='all'
     ?menuItems
     :menuItems.filter(i=>i.hotel===selectedHotel);
 
-  $('menu-title').textContent=hotel.name+' Menu';
+  if(query){
+    list=list.filter(item=>{
+      const restaurant=hotels.find(h=>h.id===item.hotel);
+      return item.name.toLowerCase().includes(query)
+        || item.desc.toLowerCase().includes(query)
+        || restaurant.name.toLowerCase().includes(query);
+    });
+  }
 
-  $('menu-note').textContent=
-    selectedHotel==='fruit'
+  $('menu-title').textContent=query
+    ?'Search Results'
+    :hotel.name+' Menu';
+
+  $('menu-note').textContent=query
+    ?list.length+' food item(s) found'
+    :selectedHotel==='fruit'
     ?'Fresh seasonal fruits, fruit bowls and natural juices.'
     :selectedHotel==='green'
     ?'Healthy bowls and protein-rich food choices.'
@@ -583,16 +606,13 @@ function renderMenu(){
 
   $('menu-items').innerHTML=list.map(i=>{
     const index=menuItems.indexOf(i);
-
     const column=(index%5)+1;
     const row=Math.floor(index/5);
-
     const x=column*20;
     const y=row*25;
 
     return `
       <article class="food-item">
-
         <div class="food-photo"
           style="background-position:${x}% ${y}%">
         </div>
@@ -608,10 +628,9 @@ function renderMenu(){
         <button onclick="addToCartByIndex(${index})">
           Add to Cart
         </button>
-
       </article>
     `;
-  }).join('');
+  }).join('') || '<p>No food items found.</p>';
 }
 
 function renderRecommendations(){
@@ -640,9 +659,7 @@ function renderRecommendations(){
     ];
   }
 
-  $('recommendation-title').textContent=
-    'Recommended for Age '+userAge;
-
+  $('recommendation-title').textContent='Recommended for Age '+userAge;
   $('recommendation-text').textContent=message;
 
   $('recommendation-items').innerHTML=picks.map(name=>{
@@ -678,7 +695,6 @@ function addToCart(name,price){
 
 function changeQuantity(index,change){
   const item=cart[index];
-
   if(!item)return;
 
   item.quantity+=change;
@@ -766,7 +782,6 @@ function saveProfile(){
 
   fillDeliveryDetails();
   renderRecommendations();
-
   closeProfile();
   toast('Profile saved successfully');
 }
