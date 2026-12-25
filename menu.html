@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e65100">
 <title>RS Food - Menu</title>
-
 <style>
 :root{--orange:#e65100;--dark:#4b1d0d;--cream:#fff3e0;--green:#2e7d32}
 *{box-sizing:border-box}
@@ -55,18 +53,8 @@ button{background:var(--orange);color:white;border:0;border-radius:9px;padding:1
 }
 </style>
 </head>
-
 <body>
-<div style="display:flex;gap:15px;flex-wrap:wrap">
-  <div>
-    <h3>Idli Photo Test</h3>
-    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=500" width="220" alt="Food photo">
-  </div>
-  <div>
-    <h3>Dosa Photo Test</h3>
-    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=500" width="220" alt="Dosa photo">
-  </div>
-</div>
+
 <header class="topbar">
 <h1>RS Food</h1>
 <p>Choose a hotel. Choose your food. We deliver it fresh.</p>
@@ -104,25 +92,19 @@ Minimum food order value: ₹100
 <p>Delivery Charge: ₹<span id="delivery-charge">25</span></p>
 <h3>Grand Total: ₹<span id="total">0</span></h3>
 <button onclick="clearCart()">Clear Cart</button>
-
 <hr>
 <h2>Delivery Details</h2>
-
 <input id="customer-name" placeholder="Your Name"><br><br>
 <input id="customer-phone" type="tel" placeholder="Phone Number"><br><br>
 <input id="customer-location" placeholder="Delivery location / address"><br><br>
-
 <button onclick="getCurrentLocation()">Use My Current Location</button>
 <p id="location-status"></p>
 <div id="map"></div>
-
 <textarea id="customer-note" placeholder="Special instruction (optional)"></textarea><br><br>
-
 <select id="payment-method">
 <option>Cash on Delivery</option>
 <option>UPI Payment</option>
 </select><br><br>
-
 <button onclick="placeOrder()">Place Order</button>
 </section>
 
@@ -167,7 +149,6 @@ const hotels=[
 ];
 
 const menuItems=[
-
 /* RS FOOD KITCHEN */
 {hotel:'rs',name:'Idli (2 Pieces)',price:25,desc:'Soft steamed idlis with sambar and chutney',emoji:'🍘',healthy:true},
 {hotel:'rs',name:'Masala Dosa',price:45,desc:'Crispy dosa with potato masala',emoji:'🥞'},
@@ -227,70 +208,68 @@ const menuItems=[
 /* COMMON ADD-ONS */
 {hotel:'all',name:'Packaged Water - 500 ml',price:10,desc:'Sealed drinking water',emoji:'💧'},
 {hotel:'all',name:'Packaged Water - 1 Litre',price:20,desc:'Sealed drinking water',emoji:'💧'}
-];
+];// UNSPLASH FOOD PHOTOS
+const foodPhotos = {
+'Idli (2 Pieces)': 'photo-1589301760014-d929f3979dbc',
+'Masala Dosa': 'photo-1668236543090-82eba5ee5976',
+'Set Dosa (3 Pieces)': 'photo-1668236543090-82eba5ee5976',
+'Ragi Dosa': 'photo-1668236543090-82eba5ee5976',
+'Vegetable Upma': 'photo-1547592180-85f173990554',
+'Avalakki Bath': 'photo-1547592180-85f173990554',
+'Pongal': 'photo-1547592180-85f173990554',
+'Mini South Indian Meals': 'photo-1512621776951-a57141f2eefd',
+'Paneer Rice Bowl': 'photo-1512058564366-18510be2db19',
+'Egg Bhurji': 'photo-1525351484163-7529414344d8',
+'Sprouted Moong Sundal': 'photo-1512621776951-a57141f2eefd',
+'Curd Rice': 'photo-1516684732162-798a0062be99',
 
-/* FOOD PHOTOS */
-const foodPhotoTerms = {
-'Idli (2 Pieces)':'south indian idli sambar',
-'Masala Dosa':'masala dosa indian food',
-'Set Dosa (3 Pieces)':'set dosa indian food',
-'Ragi Dosa':'ragi dosa millet',
-'Vegetable Upma':'vegetable upma indian breakfast',
-'Avalakki Bath':'poha avalakki bath',
-'Pongal':'ven pongal south indian',
-'Mini South Indian Meals':'south indian thali meals',
-'Paneer Rice Bowl':'paneer rice bowl indian',
-'Egg Bhurji':'indian egg bhurji',
-'Sprouted Moong Sundal':'moong sprouts sundal salad',
-'Curd Rice':'south indian curd rice',
+'Chicken Dum Biryani - Mini': 'photo-1563379091339-03246963d96c',
+'Chicken Dum Biryani - Regular': 'photo-1563379091339-03246963d96c',
+'Egg Biryani': 'photo-1563379091339-03246963d96c',
+'Paneer Biryani': 'photo-1563379091339-03246963d96c',
+'Jeera Rice': 'photo-1512058564366-18510be2db19',
+'Chicken 65 - Small': 'photo-1562967914-608f82629710',
+'Pepper Chicken - Small': 'photo-1562967914-608f82629710',
+'Boiled Egg Masala (2)': 'photo-1525351484163-7529414344d8',
+'Chicken Soup': 'photo-1547592180-85f173990554',
+'Veg Pulao': 'photo-1512058564366-18510be2db19',
+'Kushka with Raita': 'photo-1512058564366-18510be2db19',
+'Egg Dosa': 'photo-1668236543090-82eba5ee5976',
 
-'Chicken Dum Biryani - Mini':'chicken dum biryani',
-'Chicken Dum Biryani - Regular':'chicken dum biryani rice',
-'Egg Biryani':'egg biryani indian',
-'Paneer Biryani':'paneer biryani',
-'Jeera Rice':'jeera rice indian',
-'Chicken 65 - Small':'chicken 65 indian starter',
-'Pepper Chicken - Small':'pepper chicken indian',
-'Boiled Egg Masala (2)':'boiled egg masala curry',
-'Chicken Soup':'chicken soup bowl',
-'Veg Pulao':'vegetable pulao rice',
-'Kushka with Raita':'kushka rice raita',
-'Egg Dosa':'egg dosa indian',
+'Sprouts Protein Bowl': 'photo-1512621776951-a57141f2eefd',
+'Chana Salad Bowl': 'photo-1512621776951-a57141f2eefd',
+'Paneer Protein Bowl': 'photo-1512058564366-18510be2db19',
+'Grilled Chicken Salad': 'photo-1547592180-85f173990554',
+'Oats Vegetable Upma': 'photo-1547592180-85f173990554',
+'Ragi Malt': 'photo-1576092768241-dec231879fc3',
+'Fruit Bowl': 'photo-1490645935967-10de6ba17061',
+'Banana Peanut Smoothie': 'photo-1505252585461-04db1eb84625',
+'Vegetable Sandwich': 'photo-1525351484163-7529414344d8',
+'Moong Dal Chilla (2)': 'photo-1668236543090-82eba5ee5976',
+'Brown Rice Veg Bowl': 'photo-1512058564366-18510be2db19',
+'Fresh Lime Water': 'photo-1513558161293-cdaf765edfd4',
 
-'Sprouts Protein Bowl':'sprouts protein salad bowl',
-'Chana Salad Bowl':'chickpea chana salad bowl',
-'Paneer Protein Bowl':'paneer protein bowl salad',
-'Grilled Chicken Salad':'grilled chicken salad bowl',
-'Oats Vegetable Upma':'oats vegetable upma',
-'Ragi Malt':'ragi malt drink',
-'Fruit Bowl':'fresh mixed fruit bowl',
-'Banana Peanut Smoothie':'banana peanut smoothie',
-'Vegetable Sandwich':'vegetable sandwich',
-'Moong Dal Chilla (2)':'moong dal chilla pancakes',
-'Brown Rice Veg Bowl':'brown rice vegetable bowl',
-'Fresh Lime Water':'fresh lime water drink',
+'Akki Rotti (2)': 'photo-1668236543090-82eba5ee5976',
+'Ragi Rotti (2)': 'photo-1668236543090-82eba5ee5976',
+'Jowar Rotti (2)': 'photo-1668236543090-82eba5ee5976',
+'Chapathi (2) with Dal': 'photo-1547592180-85f173990554',
+'Phulka (3) with Veg Curry': 'photo-1547592180-85f173990554',
+'Poori (2) with Sagu': 'photo-1601050690597-df0568f70950',
+'Mangalore Buns (2)': 'photo-1608198093002-ad4e005484e5',
+'Neer Dosa (3)': 'photo-1668236543090-82eba5ee5976',
+'Vegetable Sagu': 'photo-1547592180-85f173990554',
+'Palak Dal': 'photo-1547592180-85f173990554',
+'Egg Curry': 'photo-1525351484163-7529414344d8',
+'Rotti Meal': 'photo-1512621776951-a57141f2eefd',
 
-'Akki Rotti (2)':'akki rotti karnataka',
-'Ragi Rotti (2)':'ragi rotti indian flatbread',
-'Jowar Rotti (2)':'jowar bhakri roti',
-'Chapathi (2) with Dal':'chapati dal indian meal',
-'Phulka (3) with Veg Curry':'phulka roti vegetable curry',
-'Poori (2) with Sagu':'poori potato sagu',
-'Mangalore Buns (2)':'mangalore buns banana bread',
-'Neer Dosa (3)':'neer dosa coconut chutney',
-'Vegetable Sagu':'mixed vegetable sagu curry',
-'Palak Dal':'palak dal spinach lentils',
-'Egg Curry':'indian egg curry',
-'Rotti Meal':'jowar roti indian thali',
-
-'Packaged Water - 500 ml':'bottled drinking water',
-'Packaged Water - 1 Litre':'bottled water'
+'Packaged Water - 500 ml': 'photo-1548839140-29a749e1cf4d',
+'Packaged Water - 1 Litre': 'photo-1548839140-29a749e1cf4d'
 };
 
 menuItems.forEach(item => {
-  const term = foodPhotoTerms[item.name];
-  if (term) {
-    item.img = `https://loremflickr.com/640/420/${encodeURIComponent(term)}`;
+  const photoId = foodPhotos[item.name];
+  if (photoId) {
+    item.img = `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=640&q=80`;
   }
 });
 
@@ -367,7 +346,7 @@ $('menu-note').textContent=selectedHotel==='green'?'Healthy Food: fresh, balance
 $('menu-items').innerHTML=list.map(i=>{
 const index=menuItems.indexOf(i);
 return `<article class="food-item">
-${i.img?`<img src="${i.img}" alt="${i.name}" loading="lazy" onerror="this.outerHTML='<div class=&quot;food-emoji&quot;>${i.emoji}</div>'">`:`<div class="food-emoji">${i.emoji}</div>`}
+${i.img?`<img src="${i.img}" alt="${i.name}" loading="lazy">`:`<div class="food-emoji">${i.emoji}</div>`}
 <h3>${i.name} — ₹${i.price}</h3>
 <p>${i.desc}</p>
 ${i.healthy?'<span class="tag">HEALTHY CHOICE</span><br>':''}
@@ -444,9 +423,7 @@ function clearCart(){
 cart=[];
 renderCart();
 toast('Cart cleared');
-}
-
-function editProfile(){
+}function editProfile(){
 const p=getSavedProfile();
 $('profile-name').value=p.name||'';
 $('profile-phone').value=p.phone||'';
