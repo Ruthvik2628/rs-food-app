@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e65100">
 <title>RS Food Express - Menu</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding-bottom:78px;font-family:Arial,sans-serif;background:#fff3e0;color:#292929;text-align:center}
@@ -50,7 +49,7 @@ button:disabled{background:#999;cursor:not-allowed}
 #menu-note{color:#6e3a15;font-weight:bold}
 #menu-items{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;padding:10px 8px;width:100%;margin:0 auto}
 .food-item{background:white;width:260px;overflow:hidden;border-radius:14px;box-shadow:0 2px 10px #b8a79f;padding-bottom:15px;box-sizing:border-box}
-.food-photo{display:block;width:100%;height:168px;object-fit:cover;background:#f5eee8}
+.food-photo{display:block;width:100%;height:168px;object-fit:contain;background:#fff}
 .food-item h3{margin:14px 10px 8px;font-size:18px}
 .food-item p{color:#666;margin:0 12px 10px;font-size:13px}
 .tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#e5f4e6;color:#176d1c;font-size:12px;font-weight:bold}
@@ -75,7 +74,7 @@ button:disabled{background:#999;cursor:not-allowed}
 @media(max-width:550px){
 #menu-items{width:100%;padding:10px 8px;gap:14px;justify-content:center}
 .food-item{width:100%;max-width:520px;margin:0 auto}
-.food-photo{width:100%;height:190px;object-fit:cover}
+.food-photo{width:100%;height:190px;object-fit:contain;background:#fff}
 .food-item h3{font-size:18px;margin:14px 8px 8px}
 .food-item p{font-size:14px}
 .hotel-button{font-size:13px}
@@ -89,7 +88,6 @@ button:disabled{background:#999;cursor:not-allowed}
 </style>
 </head>
 <body>
-
 <header class="topbar">
 <div class="topbar-row">
 <div class="location-info">
@@ -103,40 +101,33 @@ button:disabled{background:#999;cursor:not-allowed}
 <input type="search" id="food-search" placeholder="Search food or restaurant..." oninput="searchFood()">
 </div>
 </header>
-
 <section class="festival-banner">
 <p class="festival-kicker">RS FOOD EXPRESS • FESTIVE CELEBRATION</p>
 <h2>🎉 New Year &amp; Makara Sankranti Special</h2>
 <p>ಹೊಸ ವರ್ಷದ ಸಂಭ್ರಮ ಮತ್ತು ಮಕರ ಸಂಕ್ರಾಂತಿಯ ಸಿಹಿ ನೆನಪುಗಳಿಗೆ ನಿಮ್ಮ ನೆಚ್ಚಿನ ಆಹಾರವನ್ನು ಆರ್ಡರ್ ಮಾಡಿ!</p>
 <span class="festival-tag">Fresh Food • Festive Mood • Happy Moments</span>
 </section>
-
 <h2 class="section-title">Choose Your Restaurant</h2>
 <p class="section-subtitle">Select your favourite restaurant or explore all food items.</p>
 <div class="hotel-grid" id="hotel-list"></div>
-
 <section class="category-section">
 <h2>Explore Food Categories</h2>
 <div class="category-grid" id="category-list"></div>
 </section>
-
 <section class="food-type-section">
 <h2>Choose Food Type</h2>
 <div class="food-type-grid" id="food-type-list"></div>
 </section>
-
 <section id="recommendation-box">
 <h2 id="recommendation-title">Recommended for you</h2>
 <p id="recommendation-text"></p>
 <div id="recommendation-items"></div>
 </section>
-
 <section class="search-results">
 <h2 class="section-title" id="menu-title">All Restaurants Menu</h2>
 <p id="menu-note"></p>
 <div id="menu-items"></div>
 </section>
-
 <section id="cart">
 <h2>My Cart</h2>
 <div id="cart-items">Cart empty</div>
@@ -159,9 +150,7 @@ button:disabled{background:#999;cursor:not-allowed}
 </select><br><br>
 <button onclick="placeOrder()">Place Order</button>
 </section>
-
 <div id="toast" class="hidden"></div>
-
 <nav class="bottom-nav">
 <a href="cart.html" id="cart-nav-link">
 <span class="nav-icon">🛒</span>
@@ -172,7 +161,6 @@ button:disabled{background:#999;cursor:not-allowed}
 <span>My Orders</span>
 </a>
 </nav>
-
 <div id="age-box" class="modal hidden">
 <div class="modal-card">
 <h2>Enter Your Age</h2>
@@ -183,7 +171,6 @@ button:disabled{background:#999;cursor:not-allowed}
 <button style="background:#666" onclick="location.href='profile.html'">Go to Profile</button>
 </div>
 </div>
-
 <div id="profile-box" class="modal hidden">
 <div class="modal-card">
 <h2>Edit Profile</h2>
@@ -196,7 +183,6 @@ button:disabled{background:#999;cursor:not-allowed}
 <button style="background:#666" onclick="closeProfile()">Cancel</button>
 </div>
 </div>
-
 <script>
 const deliveryCharge=25;
 let cart=[];
@@ -366,23 +352,35 @@ if(selectedCategory==='healthy')return Boolean(item.healthy);
 if(selectedCategory==='fruits')return item.hotel==='fruit'||name.includes('fruit')||name.includes('banana peanut smoothie');
 return true;
 }
-function searchFood(){renderMenu();}
-
-function renderMenu(){
+function searchFood(){renderMenu();}function renderMenu(){
 const query=$('food-search').value.trim().toLowerCase();
 const hotel=hotels.find(h=>h.id===selectedHotel);
-const aliases={biriyani:'biryani',chiken:'chicken',chikn:'chicken',dosai:'dosa',idly:'idli',fruits:'fruit',roti:'rotti'};
-const normalize=text=>text.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean).map(word=>aliases[word]||word);
+const aliases={
+biriyani:'biryani',
+chiken:'chicken',
+chikn:'chicken',
+dosai:'dosa',
+idly:'idli',
+fruits:'fruit',
+roti:'rotti'
+};
+const normalize=text=>text.toLowerCase()
+.replace(/[^a-z0-9\s]/g,' ')
+.split(/\s+/).filter(Boolean)
+.map(word=>aliases[word]||word);
 const searchWords=normalize(query);
 const list=menuItems.filter(item=>{
 const matchesHotel=selectedHotel==='all'||item.hotel===selectedHotel;
 const restaurant=hotels.find(h=>h.id===item.hotel);
 const searchable=normalize(item.name+' '+item.desc+' '+restaurant.name);
-const matchesSearch=searchWords.every(word=>searchable.some(value=>value.includes(word)));
+const matchesSearch=searchWords.every(word=>
+searchable.some(value=>value.includes(word))
+);
 return matchesHotel&&itemMatchesCategory(item)&&itemMatchesFoodType(item)&&(!query||matchesSearch);
 });
 const category=categories.find(c=>c.id===selectedCategory);
-$('menu-title').textContent=query?'Search Results':(selectedCategory==='all'?hotel.name+' Menu':category.name+' — '+hotel.name);
+$('menu-title').textContent=query?'Search Results':
+(selectedCategory==='all'?hotel.name+' Menu':category.name+' — '+hotel.name);
 $('menu-note').textContent=list.length+' items found. Choose your favourite food.';
 $('menu-items').innerHTML=list.map(item=>{
 const index=menuItems.indexOf(item);
@@ -393,7 +391,9 @@ return `
 <h3>${item.name} — ₹${item.price}</h3>
 <p>${item.desc}</p>
 ${item.healthy?'<span class="tag">HEALTHY CHOICE</span><br>':''}
-${available?'<span class="tag">🟢 AVAILABLE</span><br><button onclick="addToCartByIndex('+index+')">Add to Cart</button>':'<span style="display:inline-block;background:#ffebee;color:#c62828;padding:7px 12px;border-radius:20px;font-weight:bold;margin:8px">🔴 OUT OF STOCK</span><br><button disabled>Unavailable</button>'}
+${available?
+'<span class="tag">🟢 AVAILABLE</span><br><button onclick="addToCartByIndex('+index+')">Add to Cart</button>':
+'<span style="display:inline-block;background:#ffebee;color:#c62828;padding:7px 12px;border-radius:20px;font-weight:bold;margin:8px">🔴 OUT OF STOCK</span><br><button disabled>Unavailable</button>'}
 </article>`;
 }).join('')||'<p>No items found. Try another spelling.</p>';
 }
@@ -415,13 +415,18 @@ $('recommendation-text').textContent=message;
 $('recommendation-items').innerHTML=picks.map(name=>{
 const index=menuItems.findIndex(x=>x.name===name);
 const item=menuItems[index];
-if(!isAvailable(item))return `<button class="recommend-chip" disabled>${item.name} - Out of Stock</button>`;
+if(!isAvailable(item)){
+return `<button class="recommend-chip" disabled>${item.name} - Out of Stock</button>`;
+}
 return `<button class="recommend-chip" onclick="addToCartByIndex(${index})">${item.name} - ₹${item.price}</button>`;
 }).join('');
 }
 function addToCartByIndex(index){
 const item=menuItems[index];
-if(!item||!isAvailable(item)){toast('Sorry, this food is Out of Stock.');return;}
+if(!item||!isAvailable(item)){
+toast('Sorry, this food is Out of Stock.');
+return;
+}
 addToCart(item.name,item.price);
 }
 function addToCart(name,price){
@@ -435,7 +440,10 @@ function changeQuantity(index,change){
 const item=cart[index];
 if(!item)return;
 const menuItem=menuItems.find(x=>x.name===item.name);
-if(change>0&&menuItem&&!isAvailable(menuItem)){toast('This food is Out of Stock.');return;}
+if(change>0&&menuItem&&!isAvailable(menuItem)){
+toast('This food is Out of Stock.');
+return;
+}
 item.quantity+=change;
 if(item.quantity<=0)cart.splice(index,1);
 renderCart();
@@ -443,7 +451,9 @@ renderCart();
 function renderCart(){
 localStorage.setItem('rsFoodCart',JSON.stringify(cart));
 const navCount=$('nav-cart-count');
-if(navCount)navCount.textContent=cart.reduce((sum,item)=>sum+Number(item.quantity||0),0);
+if(navCount){
+navCount.textContent=cart.reduce((sum,item)=>sum+Number(item.quantity||0),0);
+}
 let foodTotal=0;
 const html=cart.map((item,index)=>{
 const amount=item.price*item.quantity;
@@ -462,7 +472,11 @@ $('food-total').textContent=foodTotal;
 $('delivery-charge').textContent=cart.length?deliveryCharge:0;
 $('total').textContent=cart.length?foodTotal+deliveryCharge:0;
 }
-function clearCart(){cart=[];renderCart();toast('Cart cleared');}
+function clearCart(){
+cart=[];
+renderCart();
+toast('Cart cleared');
+}
 function editProfile(){
 const p=getSavedProfile();
 $('profile-name').value=p.name||'';
@@ -472,7 +486,9 @@ $('profile-address').value=p.address||'';
 $('profile-message').textContent='';
 $('profile-box').classList.remove('hidden');
 }
-function closeProfile(){$('profile-box').classList.add('hidden');}
+function closeProfile(){
+$('profile-box').classList.add('hidden');
+}
 function saveProfile(){
 const name=$('profile-name').value.trim();
 const phone=$('profile-phone').value.trim();
@@ -492,7 +508,10 @@ toast('Profile saved successfully');
 }
 function getCurrentLocation(){
 const status=$('location-status');
-if(!navigator.geolocation){status.textContent='Location is not supported. Enter address manually.';return;}
+if(!navigator.geolocation){
+status.textContent='Location is not supported. Enter address manually.';
+return;
+}
 status.textContent='Getting your location...';
 navigator.geolocation.getCurrentPosition(position=>{
 const lat=position.coords.latitude;
@@ -510,18 +529,47 @@ const phone=$('customer-phone').value.trim();
 const deliveryLocation=$('customer-location').value.trim();
 const payment=$('payment-method').value;
 const note=$('customer-note').value.trim();
-if(!cart.length){toast('Please add food items first.');return;}
+if(!cart.length){
+toast('Please add food items first.');
+return;
+}
 const foodTotal=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-if(!name||!deliveryLocation||!/^\d{10}$/.test(phone)){toast('Enter your name, valid phone number and address.');return;}
-if(typeof window.verifyFoodAvailability!=='function'){toast('Food availability service is loading. Please try again.');return;}
+if(!name||!deliveryLocation||!/^\d{10}$/.test(phone)){
+toast('Enter your name, valid phone number and address.');
+return;
+}
+if(typeof window.verifyFoodAvailability!=='function'){
+toast('Food availability service is loading. Please try again.');
+return;
+}
 try{
 const unavailable=await window.verifyFoodAvailability(cart);
-if(unavailable.length){toast(unavailable.join(', ')+' is Out of Stock. Please update your cart.');return;}
-if(typeof window.saveOrderToFirebase!=='function'){toast('Order service is loading. Please try again.');return;}
-localStorage.setItem('rsFoodCustomerProfile',JSON.stringify({name,phone,address:deliveryLocation}));
+if(unavailable.length){
+toast(unavailable.join(', ')+' is Out of Stock. Please update your cart.');
+return;
+}
+if(typeof window.saveOrderToFirebase!=='function'){
+toast('Order service is loading. Please try again.');
+return;
+}
+localStorage.setItem('rsFoodCustomerProfile',JSON.stringify({
+name,phone,address:deliveryLocation
+}));
 const orderId='RS'+Date.now().toString().slice(-6);
 const trackingToken=crypto.randomUUID();
-const orderData={orderId,trackingToken,customerName:name,phone,location:deliveryLocation,payment,note,items:cart,foodTotal,deliveryCharge,grandTotal:foodTotal+deliveryCharge};
+const orderData={
+orderId,
+trackingToken,
+customerName:name,
+phone,
+location:deliveryLocation,
+payment,
+note,
+items:cart,
+foodTotal,
+deliveryCharge,
+grandTotal:foodTotal+deliveryCharge
+};
 const orderKey=await window.saveOrderToFirebase(orderData);
 localStorage.setItem('rsFoodTrackingToken',trackingToken);
 localStorage.setItem('rsFoodOrderId',orderId);
@@ -535,10 +583,16 @@ toast('Order could not be saved. Please try again.');
 }
 }
 </script>
-
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js';
-import{getDatabase,ref,push,set,onValue,get}from'https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js';
+import{
+getDatabase,
+ref,
+push,
+set,
+onValue,
+get
+}from'https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js';
 const firebaseConfig={
 apiKey:'AIzaSyAjpTACwrbATk5PU3Em1fERe5twa0Hkqi4',
 authDomain:'rs-food-3260a.firebaseapp.com',
@@ -552,21 +606,31 @@ const app=initializeApp(firebaseConfig);
 const database=getDatabase(app);
 onValue(ref(database,'foodAvailability'),snapshot=>{
 const data=snapshot.val()||{};
-if(typeof window.updateFoodAvailability==='function')window.updateFoodAvailability(data);
+if(typeof window.updateFoodAvailability==='function'){
+window.updateFoodAvailability(data);
+}
 });
 window.verifyFoodAvailability=async function(items){
 const snapshot=await get(ref(database,'foodAvailability'));
 const data=snapshot.val()||{};
-return items.filter(item=>data[item.name]===false).map(item=>item.name);
+return items
+.filter(item=>data[item.name]===false)
+.map(item=>item.name);
 };
 window.saveOrderToFirebase=async function(data){
 const order=push(ref(database,'orders'));
-await set(order,{...data,status:'New',createdAt:Date.now()});
-await set(ref(database,'orderStatus/'+data.trackingToken),{orderId:data.orderId,status:'New'});
+await set(order,{
+...data,
+status:'New',
+createdAt:Date.now()
+});
+await set(ref(database,'orderStatus/'+data.trackingToken),{
+orderId:data.orderId,
+status:'New'
+});
 return order.key;
 };
 </script>
-
 <script>
 window.updateFoodAvailability=function(data){
 foodAvailability=data||{};
