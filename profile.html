@@ -119,12 +119,12 @@ function saveProfile() {
 
  localStorage.setItem("rsFoodCustomerAge",String(age));
 
- message.style.color="green";
- message.innerText="Profile Created Successfully!";
+message.style.color="green";
+message.innerText="Profile Created Successfully!";
 
- setTimeout(function(){
-  location.href="menu.html";
- },1000);
+setTimeout(function(){
+    window.location.href="menu.html";
+},1000);
 }
 
 loadProfile();
