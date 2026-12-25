@@ -20,18 +20,20 @@ html,body{
 }
 
 body{
-  min-height:100vh;
-  min-height:100svh;
+  width:100%;
+  min-height:var(--screen-height, 100vh);
   background:linear-gradient(135deg,#ff6d00,#ffab40,#fff3e0);
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
   padding:9px;
-  font-family:Arial,sans-serif;
   overflow-x:hidden;
 }
 
 .main-container{
   width:100%;
-  min-height:calc(100vh - 18px);
-  min-height:calc(100svh - 18px);
+  min-height:calc(var(--screen-height, 100vh) - 18px);
+  height:auto;
   background:#fffaf3;
   border:7px double #e65100;
   border-radius:22px;
@@ -40,6 +42,7 @@ body{
   align-items:center;
   justify-content:center;
   padding:30px 16px;
+  overflow:visible;
 }
 
 .content{
@@ -256,7 +259,18 @@ body{
 </div>
 
 <script>
+function setScreenHeight(){
+  document.documentElement.style.setProperty(
+    '--screen-height',
+    window.innerHeight + 'px'
+  );
+}
+
+setScreenHeight();
+window.addEventListener('resize', setScreenHeight);
+
 function startApp(){
+
   const savedProfile =
     localStorage.getItem("rsFoodCustomerProfile");
 
@@ -265,9 +279,9 @@ function startApp(){
   }else{
     window.location.href="profile.html";
   }
+
 }
 </script>
-
 </body>
 </html>
 ```
