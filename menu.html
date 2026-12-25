@@ -633,22 +633,12 @@ const payment=$('payment-method').value;
 const note=$('customer-note').value.trim();
 const hour=new Date().getHours();
 
-if(hour<18||hour>=23){
-toast('Orders accepted only from 6 PM to 11 PM.');
-return;
-}
-
 if(!cart.length){
 toast('Please add food items first.');
 return;
 }
 
 const foodTotal=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-
-if(foodTotal<100){
-toast('Minimum food order value is ₹100.');
-return;
-}
 
 if(!name||!deliveryLocation||!/^\d{10}$/.test(phone)){
 toast('Enter your name, valid phone number and address.');
