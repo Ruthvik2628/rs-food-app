@@ -220,6 +220,71 @@ const menuItems=[
 {hotel:'all',name:'Packaged Water - 1 Litre',price:20,desc:'Sealed drinking water',emoji:'💧'}
 ];
 
+/* FOOD PHOTOS */
+const foodPhotoTerms = {
+'Idli (2 Pieces)':'south indian idli sambar',
+'Masala Dosa':'masala dosa indian food',
+'Set Dosa (3 Pieces)':'set dosa indian food',
+'Ragi Dosa':'ragi dosa millet',
+'Vegetable Upma':'vegetable upma indian breakfast',
+'Avalakki Bath':'poha avalakki bath',
+'Pongal':'ven pongal south indian',
+'Mini South Indian Meals':'south indian thali meals',
+'Paneer Rice Bowl':'paneer rice bowl indian',
+'Egg Bhurji':'indian egg bhurji',
+'Sprouted Moong Sundal':'moong sprouts sundal salad',
+'Curd Rice':'south indian curd rice',
+
+'Chicken Dum Biryani - Mini':'chicken dum biryani',
+'Chicken Dum Biryani - Regular':'chicken dum biryani rice',
+'Egg Biryani':'egg biryani indian',
+'Paneer Biryani':'paneer biryani',
+'Jeera Rice':'jeera rice indian',
+'Chicken 65 - Small':'chicken 65 indian starter',
+'Pepper Chicken - Small':'pepper chicken indian',
+'Boiled Egg Masala (2)':'boiled egg masala curry',
+'Chicken Soup':'chicken soup bowl',
+'Veg Pulao':'vegetable pulao rice',
+'Kushka with Raita':'kushka rice raita',
+'Egg Dosa':'egg dosa indian',
+
+'Sprouts Protein Bowl':'sprouts protein salad bowl',
+'Chana Salad Bowl':'chickpea chana salad bowl',
+'Paneer Protein Bowl':'paneer protein bowl salad',
+'Grilled Chicken Salad':'grilled chicken salad bowl',
+'Oats Vegetable Upma':'oats vegetable upma',
+'Ragi Malt':'ragi malt drink',
+'Fruit Bowl':'fresh mixed fruit bowl',
+'Banana Peanut Smoothie':'banana peanut smoothie',
+'Vegetable Sandwich':'vegetable sandwich',
+'Moong Dal Chilla (2)':'moong dal chilla pancakes',
+'Brown Rice Veg Bowl':'brown rice vegetable bowl',
+'Fresh Lime Water':'fresh lime water drink',
+
+'Akki Rotti (2)':'akki rotti karnataka',
+'Ragi Rotti (2)':'ragi rotti indian flatbread',
+'Jowar Rotti (2)':'jowar bhakri roti',
+'Chapathi (2) with Dal':'chapati dal indian meal',
+'Phulka (3) with Veg Curry':'phulka roti vegetable curry',
+'Poori (2) with Sagu':'poori potato sagu',
+'Mangalore Buns (2)':'mangalore buns banana bread',
+'Neer Dosa (3)':'neer dosa coconut chutney',
+'Vegetable Sagu':'mixed vegetable sagu curry',
+'Palak Dal':'palak dal spinach lentils',
+'Egg Curry':'indian egg curry',
+'Rotti Meal':'jowar roti indian thali',
+
+'Packaged Water - 500 ml':'bottled drinking water',
+'Packaged Water - 1 Litre':'bottled water'
+};
+
+menuItems.forEach(item => {
+  const term = foodPhotoTerms[item.name];
+  if (term) {
+    item.img = `https://loremflickr.com/640/420/${encodeURIComponent(term)}`;
+  }
+});
+
 const $=id=>document.getElementById(id);
 const customerName=$('customer-name');
 const customerPhone=$('customer-phone');
@@ -293,7 +358,7 @@ $('menu-note').textContent=selectedHotel==='green'?'Healthy Food: fresh, balance
 $('menu-items').innerHTML=list.map(i=>{
 const index=menuItems.indexOf(i);
 return `<article class="food-item">
-${i.img?`<img src="${i.img}" alt="${i.name}">`:`<div class="food-emoji">${i.emoji}</div>`}
+${i.img?`<img src="${i.img}" alt="${i.name}" loading="lazy" onerror="this.outerHTML='<div class=&quot;food-emoji&quot;>${i.emoji}</div>'">`:`<div class="food-emoji">${i.emoji}</div>`}
 <h3>${i.name} — ₹${i.price}</h3>
 <p>${i.desc}</p>
 ${i.healthy?'<span class="tag">HEALTHY CHOICE</span><br>':''}
