@@ -1,504 +1,470 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-  <title>RS Food Admin</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="manifest" href="admin-manifest.json">
-  <meta name="theme-color" content="#e65100">
+<title>RS Food Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="admin-manifest.json">
+<meta name="theme-color" content="#e65100">
 
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial;
-      background: #fff3e0;
-      color: #222;
-    }
-
-    header {
-      background: #e65100;
-      color: white;
-      padding: 18px;
-      text-align: center;
-    }
-
-    #login-box, #dashboard {
-      width: 90%;
-      max-width: 700px;
-      margin: 35px auto;
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      box-shadow: 0 2px 10px #999;
-    }
-
-    input {
-      width: 92%;
-      padding: 12px;
-      margin: 8px 0;
-      font-size: 16px;
-      border: 1px solid #999;
-      border-radius: 7px;
-    }
-
-    button {
-      background: #e65100;
-      color: white;
-      border: none;
-      border-radius: 7px;
-      padding: 11px 18px;
-      font-size: 16px;
-      margin: 5px;
-    }
-
-    .order-card {
-      background: #fff;
-      border-left: 6px solid #e65100;
-      padding: 16px;
-      margin: 15px 0;
-      border-radius: 8px;
-      box-shadow: 0 2px 7px #bbb;
-    }
-
-    .new {
-      color: #e65100;
-      font-weight: bold;
-    }
-
-    #message {
-      color: #c62828;
-      font-weight: bold;
-    }
-
-    .status-buttons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 18px;
-    }
-
-    .status-buttons button {
-      border: none;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 16px;
-      font-weight: bold;
-      color: white;
-      background: #e65100;
-      cursor: pointer;
-    }
-
-    .status-buttons button:hover {
-      background: #bf4300;
-    }
-
-    #new-order-alert {
-      display: none;
-      background: #b71c1c;
-      color: white;
-      padding: 16px;
-      border-radius: 10px;
-      font-weight: bold;
-      font-size: 18px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    .customer-map {
-      width: 100%;
-      height: 250px;
-      border: 0;
-      border-radius: 10px;
-      margin: 8px 0;
-    }
-  </style>
+<style>
+body{margin:0;font-family:Arial;background:#fff3e0;color:#222}
+header{background:#e65100;color:white;padding:18px;text-align:center}
+#login-box,#dashboard{width:90%;max-width:850px;margin:25px auto;background:white;padding:22px;border-radius:12px;box-shadow:0 2px 10px #999}
+input{width:92%;padding:12px;margin:8px 0;font-size:16px;border:1px solid #999;border-radius:7px}
+button{background:#e65100;color:white;border:0;border-radius:7px;padding:11px 18px;font-size:15px;margin:5px;cursor:pointer;font-weight:bold}
+.order-card,.food-admin-card{background:#fff;border-left:6px solid #e65100;padding:16px;margin:15px 0;border-radius:8px;box-shadow:0 2px 7px #bbb}
+.new{color:#e65100;font-weight:bold}
+#message{color:#c62828;font-weight:bold}
+.status-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.status-buttons button{padding:10px 14px}
+#new-order-alert{display:none;background:#b71c1c;color:white;padding:16px;border-radius:10px;font-weight:bold;font-size:18px;margin-bottom:16px;text-align:center}
+.customer-map{width:100%;height:250px;border:0;border-radius:10px;margin:8px 0}
+.availability-section{margin:25px 0;padding:15px;background:#fff8ed;border-radius:12px}
+.availability-section h2{color:#9b3d00}
+.food-admin-card{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-left-color:#2e7d32}
+.food-admin-card strong{display:block;margin-bottom:5px}
+.stock-status{font-size:13px;font-weight:bold}
+.available-label{color:#2e7d32}
+.out-label{color:#c62828}
+.stock-button{min-width:130px}
+.stock-button.out{background:#c62828}
+#availability-message{font-weight:bold;color:#555;min-height:20px}
+@media(max-width:550px){.food-admin-card{flex-direction:column;align-items:flex-start}.stock-button{width:100%}}
+</style>
 </head>
 
 <body>
-  <header>
-    <h1>RS Food Admin</h1>
-  </header>
+<header><h1>RS Food Admin</h1></header>
 
-  <div id="login-box">
-    <h2>Owner Login</h2>
+<div id="login-box">
+<h2>Owner Login</h2>
+<input id="email" type="email" placeholder="Your Email"><br>
+<input id="password" type="password" placeholder="Your Password"><br>
+<button onclick="login()">Login</button>
+<p id="message"></p>
+</div>
 
-    <input id="email" type="email" placeholder="Your Email">
-    <br>
+<div id="dashboard" style="display:none">
+<button onclick="logout()">Logout</button>
 
-    <input id="password" type="password" placeholder="Your Password">
-    <br>
+<section class="availability-section">
+<h2>🍽️ Food Availability Management</h2>
+<p>Food item stock status ಅನ್ನು ಇಲ್ಲಿ ಬದಲಾಯಿಸಿ.</p>
+<p id="availability-message">Loading food availability...</p>
+<div id="food-availability-list"></div>
+</section>
 
-    <button onclick="login()">Login</button>
-    <p id="message"></p>
-  </div>
+<h2>New Orders</h2>
+<div id="new-order-alert">
+🔔 NEW ORDER RECEIVED! Bell is ringing — click Accept to stop it.
+</div>
+<div id="orders">Loading orders...</div>
+</div>
 
-  <div id="dashboard" style="display: none;">
-    <button onclick="logout()">Logout</button>
-    <h2>New Orders</h2>
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js';
+import{getDatabase,ref,onValue,update,set}from'https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js';
+import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged}from'https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js';
 
-    <div id="new-order-alert">
-      🔔 NEW ORDER RECEIVED! Bell is ringing — click Accept to stop it.
-    </div>
+const firebaseConfig={
+apiKey:"AIzaSyAjpTACwrbATk5PU3Em1fERe5twa0Hkqi4",
+authDomain:"rs-food-3260a.firebaseapp.com",
+databaseURL:"https://rs-food-3260a-default-rtdb.asia-southeast1.firebasedatabase.app",
+projectId:"rs-food-3260a",
+storageBucket:"rs-food-3260a.firebasestorage.app",
+messagingSenderId:"268671249936",
+appId:"1:268671249936:web:81d69e7781e7ac1a27e495"
+};
 
-    <div id="orders">Loading orders...</div>
-  </div>
+const ownerUid="dI3Tghp2Prc499tjPTl357yDG3s2";
+const app=initializeApp(firebaseConfig);
+const database=getDatabase(app);
+const auth=getAuth(app);
 
-  <script type="module">
-    import { initializeApp } from
-      "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+const foodNames=[
+'Idli (2 Pieces)',
+'Masala Dosa',
+'Ragi Dosa',
+'Mini South Indian Meals',
+'Sprouted Moong Sundal',
+'Chicken Dum Biryani - Mini',
+'Chicken Dum Biryani - Regular',
+'Egg Biryani',
+'Chicken 65 - Small',
+'Veg Pulao',
+'Sprouts Protein Bowl',
+'Chana Salad Bowl',
+'Grilled Chicken Salad',
+'Fruit Bowl',
+'Banana Peanut Smoothie',
+'Akki Rotti (2)',
+'Ragi Rotti (2)',
+'Jowar Rotti (2)',
+'Chapathi (2) with Dal',
+'Neer Dosa (3)',
+'Watermelon Juice',
+'Mixed Fruit Salad',
+'Papaya Fruit Bowl',
+'Pomegranate Juice',
+'Apple Banana Bowl'
+];
 
-    import { getDatabase, ref, onValue, update } from
-      "https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js";
+let foodAvailability={};
+let orderAudioContext;
+let orderBellTimer=null;
+window.ringingOrderKey=null;
+window.firstOrderLoad=true;
+window.seenOrderKeys=new Set();
 
-    import {
-      getAuth, signInWithEmailAndPassword,
-      signOut, onAuthStateChanged
-    } from
-      "https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAjpTACwrbATk5PU3Em1fERe5twa0Hkqi4",
-      authDomain: "rs-food-3260a.firebaseapp.com",
-      databaseURL: "https://rs-food-3260a-default-rtdb.asia-southeast1.firebasedatabase.app",
-      projectId: "rs-food-3260a",
-      storageBucket: "rs-food-3260a.firebasestorage.app",
-      messagingSenderId: "268671249936",
-      appId: "1:268671249936:web:81d69e7781e7ac1a27e495"
-    };
-
-    const ownerUid = "dI3Tghp2Prc499tjPTl357yDG3s2";
-
-    const app = initializeApp(firebaseConfig);
-    const database = getDatabase(app);
-    const auth = getAuth(app);
-
-    let orderAudioContext;
-    let orderBellTimer = null;
-    let ringingOrderKey = null;
-    let firstOrderLoad = true;
-    let seenOrderKeys = new Set();
-
-    function escapeText(value) {
-      return String(value || "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    window.copyLocation = function(location) {
-      const box = document.createElement("textarea");
-      box.value = location;
-      document.body.appendChild(box);
-      box.select();
-      document.execCommand("copy");
-      document.body.removeChild(box);
-
-      alert("Location link copied. Google Maps open maadi paste maadi.");
-    };
-
-    function prepareAudio() {
-      const AudioContext =
-        window.AudioContext || window.webkitAudioContext;
-
-      if (!orderAudioContext) {
-        orderAudioContext = new AudioContext();
-      }
-
-      orderAudioContext.resume();
-    }
-
-    function ringBellOnce() {
-      try {
-        prepareAudio();
-
-        const now = orderAudioContext.currentTime;
-        const frequencies = [1046, 1318];
-
-        frequencies.forEach(function(frequency, index) {
-          const oscillator = orderAudioContext.createOscillator();
-          const gain = orderAudioContext.createGain();
-
-          oscillator.type = "square";
-          oscillator.frequency.value = frequency;
-
-          oscillator.connect(gain);
-          gain.connect(orderAudioContext.destination);
-
-          const startTime = now + (index * 0.25);
-
-          gain.gain.setValueAtTime(0.001, startTime);
-          gain.gain.exponentialRampToValueAtTime(0.95, startTime + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.22);
-
-          oscillator.start(startTime);
-          oscillator.stop(startTime + 0.24);
-        });
-      } catch (error) {
-        console.log("Bell sound could not play", error);
-      }
-    }
-
-    function startOrderBell() {
-      clearInterval(orderBellTimer);
-
-      ringBellOnce();
-
-      orderBellTimer = setInterval(function() {
-        ringBellOnce();
-      }, 1000);
-    }
-
-    function stopOrderBell() {
-      clearInterval(orderBellTimer);
-      orderBellTimer = null;
-      ringingOrderKey = null;
-      document.getElementById("new-order-alert").style.display = "none";
-    }
-
-    window.login = async function() {
-      prepareAudio();
-
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
-
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-      } catch (error) {
-        console.log(error);
-        document.getElementById("message").innerText =
-          "Login error: " + error.code;
-      }
-    };
-
-    window.logout = function() {
-      stopOrderBell();
-      signOut(auth);
-    };
-
-    onAuthStateChanged(auth, function(user) {
-      if (user && user.uid === ownerUid) {
-        document.getElementById("login-box").style.display = "none";
-        document.getElementById("dashboard").style.display = "block";
-        loadOrders();
-      } else {
-        document.getElementById("login-box").style.display = "block";
-        document.getElementById("dashboard").style.display = "none";
-
-        if (user) {
-          signOut(auth);
-        }
-      }
-    });
-
-    window.changeStatus = async function(orderKey, trackingToken, newStatus) {
-      try {
-        const orderUpdate = { status: newStatus };
-        const trackingUpdate = { status: newStatus };
-
-        if (newStatus === "Accepted") {
-          const acceptedAt = Date.now();
-          orderUpdate.acceptedAt = acceptedAt;
-          trackingUpdate.acceptedAt = acceptedAt;
-        }
-
-        await update(ref(database, "orders/" + orderKey), orderUpdate);
-
-        if (trackingToken) {
-          await update(
-            ref(database, "orderStatus/" + trackingToken),
-            trackingUpdate
-          );
-        }
-
-       if (
-  (newStatus === "Accepted" || newStatus === "Rejected") &&
-  orderKey === ringingOrderKey
-) {
-  stopOrderBell();
+function escapeText(value){
+return String(value||'')
+.replaceAll('&','&amp;')
+.replaceAll('<','&lt;')
+.replaceAll('>','&gt;')
+.replaceAll('"','&quot;')
+.replaceAll("'",'&#039;');
 }
-      } catch (error) {
-        alert("Status update aagalilla. Matte try maadi.");
-        console.log(error);
-      }
-    };
 
-    function notifyNewOrder(orderKey) {
-      ringingOrderKey = orderKey;
-      document.getElementById("new-order-alert").style.display = "block";
-      startOrderBell();
-    }
+function renderFoodAvailability(){
+const box=document.getElementById('food-availability-list');
+box.innerHTML=foodNames.map((name,index)=>{
+const available=foodAvailability[name]!==false;
+return `
+<div class="food-admin-card">
+<div>
+<strong>${index+1}. ${escapeText(name)}</strong>
+<span class="stock-status ${available?'available-label':'out-label'}">
+${available?'🟢 AVAILABLE':'🔴 OUT OF STOCK'}
+</span>
+</div>
+<button class="stock-button ${available?'out':''}"
+onclick="toggleFoodAvailability(${index})">
+${available?'Mark Out of Stock':'Mark Available'}
+</button>
+</div>`;
+}).join('');
+}
 
-    function getLocationCoordinates(location) {
-      const decodedLocation = decodeURIComponent(String(location || ""));
-      const match = decodedLocation.match(
-        /destination=([-0-9.]+),([-0-9.]+)/
-      );
+window.toggleFoodAvailability=async function(index){
+const name=foodNames[index];
+if(!name)return;
+const newValue=foodAvailability[name]===false;
+try{
+await set(ref(database,'foodAvailability/'+name),newValue);
+foodAvailability[name]=newValue;
+renderFoodAvailability();
+document.getElementById('availability-message').textContent=
+name+(newValue?' is now Available.':' is now Out of Stock.');
+}catch(error){
+console.error(error);
+alert('Availability update failed. Check Firebase Database Rules and try again.');
+}
+};
 
-      if (!match) {
-        return null;
-      }
+function loadFoodAvailability(){
+onValue(ref(database,'foodAvailability'),snapshot=>{
+foodAvailability=snapshot.val()||{};
+renderFoodAvailability();
+document.getElementById('availability-message').textContent='Live availability connected.';
+},error=>{
+console.error(error);
+document.getElementById('availability-message').textContent='Could not load availability. Check Firebase Rules.';
+});
+}
 
-      return {
-        latitude: Number(match[1]),
-        longitude: Number(match[2])
-      };
-    }
+function prepareAudio(){
+const AudioContext=window.AudioContext||window.webkitAudioContext;
+if(!orderAudioContext&&AudioContext)orderAudioContext=new AudioContext();
+if(orderAudioContext)orderAudioContext.resume();
+}
 
-    function buildLocationSection(location) {
-      const coordinates = getLocationCoordinates(location);
+function ringBellOnce(){
+try{
+prepareAudio();
+if(!orderAudioContext)return;
+const now=orderAudioContext.currentTime;
+[1046,1318].forEach((frequency,index)=>{
+const oscillator=orderAudioContext.createOscillator();
+const gain=orderAudioContext.createGain();
+oscillator.type='square';
+oscillator.frequency.value=frequency;
+oscillator.connect(gain);
+gain.connect(orderAudioContext.destination);
+const startTime=now+(index*0.25);
+gain.gain.setValueAtTime(0.001,startTime);
+gain.gain.exponentialRampToValueAtTime(0.95,startTime+0.03);
+gain.gain.exponentialRampToValueAtTime(0.001,startTime+0.22);
+oscillator.start(startTime);
+oscillator.stop(startTime+0.24);
+});
+}catch(error){console.log('Bell sound could not play',error);}
+}
 
-      if (!coordinates) {
-        return "<p><b>Location:</b> " +
-          escapeText(location || "Not available") + "</p>";
-      }
+function startOrderBell(){
+clearInterval(orderBellTimer);
+ringBellOnce();
+orderBellTimer=setInterval(ringBellOnce,1000);
+}
 
-      const latitude = coordinates.latitude;
-      const longitude = coordinates.longitude;
-      const left = longitude - 0.008;
-      const right = longitude + 0.008;
-      const bottom = latitude - 0.006;
-      const top = latitude + 0.006;
+function stopOrderBell(){
+clearInterval(orderBellTimer);
+orderBellTimer=null;
+window.ringingOrderKey=null;
+document.getElementById('new-order-alert').style.display='none';
+}
 
-      const mapUrl =
-        "https://www.openstreetmap.org/export/embed.html?bbox=" +
-        left + "%2C" + bottom + "%2C" + right + "%2C" + top +
-        "&layer=mapnik&marker=" + latitude + "%2C" + longitude;
+window.startOrderBell=startOrderBell;
+window.stopOrderBell=stopOrderBell;
 
-      const coordinatesText = latitude + ", " + longitude;
+window.login=async function(){
+prepareAudio();
+const email=document.getElementById('email').value;
+const password=document.getElementById('password').value;
+try{
+await signInWithEmailAndPassword(auth,email,password);
+}catch(error){
+console.log(error);
+document.getElementById('message').innerText='Login error: '+error.code;
+}
+};
 
-      return `
-        <p><b>Customer Map:</b></p>
-        <iframe class="customer-map" src="${mapUrl}"></iframe>
-        <p><button type="button" onclick="copyLocation('${coordinatesText}')">
-          Copy Location Coordinates
-        </button></p>
-      `;
-    }
+window.logout=function(){
+stopOrderBell();
+signOut(auth);
+};
 
-    function buildStatusButtons(orderKey, trackingToken, status) {
-      const safeStatus = status || "New";
-      const buttons = function(nextStatus, label) {
-        return `<button type="button" onclick="changeStatus('${orderKey}', '${trackingToken}', '${nextStatus}')">${label}</button>`;
-      };
+onAuthStateChanged(auth,user=>{
+if(user&&user.uid===ownerUid){
+document.getElementById('login-box').style.display='none';
+document.getElementById('dashboard').style.display='block';
+loadFoodAvailability();
+window.loadOrders();
+}else{
+document.getElementById('login-box').style.display='block';
+document.getElementById('dashboard').style.display='none';
+if(user)signOut(auth);
+}
+});
+</script>
 
-      if (safeStatus === "New") {
-        return `<div class="status-buttons">
-          ${buttons("Accepted", "Accept")}
-          ${buttons("Rejected", "Reject")}
-        </div>`;
-      }
+<script type="module">
+import {getApp} from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js';
+import {
+getDatabase,ref,onValue,update
+} from 'https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js';
 
-      if (safeStatus === "Accepted") {
-        return `<p class="new">Order accepted.</p>
-          <div class="status-buttons">${buttons("Prepared", "Prepared")}</div>`;
-      }
+const database=getDatabase(getApp());
 
-      if (safeStatus === "Prepared") {
-        return `<p class="new">Food is prepared.</p>
-          <div class="status-buttons">${buttons("Ready", "Ready")}</div>`;
-      }
+window.changeStatus=async function(orderKey,trackingToken,newStatus){
+try{
+const orderUpdate={status:newStatus};
+const trackingUpdate={status:newStatus};
 
-      if (safeStatus === "Ready") {
-        return `<p class="new">Delivery partner is on the way.</p>
-          <div class="status-buttons">${buttons("Delivered", "Delivered")}</div>`;
-      }
+if(newStatus==='Accepted'){
+const acceptedAt=Date.now();
+orderUpdate.acceptedAt=acceptedAt;
+trackingUpdate.acceptedAt=acceptedAt;
+}
 
-      if (safeStatus === "Delivered") {
-        return '<p class="new">Delivered successfully.</p>';
-      }
+await update(ref(database,'orders/'+orderKey),orderUpdate);
 
-      if (safeStatus === "Rejected") {
-        return '<p class="new">Order rejected.</p>';
-      }
+if(trackingToken){
+await update(ref(database,'orderStatus/'+trackingToken),trackingUpdate);
+}
 
-      if (safeStatus === "Cancelled") {
-        return '<p class="new">Order cancelled by customer.</p>';
-      }
+if(
+(newStatus==='Accepted'||newStatus==='Rejected')&&
+orderKey===window.ringingOrderKey
+){
+window.stopOrderBell();
+}
 
-      return "";
-    }
+}catch(error){
+alert('Status update failed. Please try again.');
+console.error(error);
+}
+};
 
-    function loadOrders() {
-      onValue(ref(database, "orders"), function(snapshot) {
-        const ordersBox = document.getElementById("orders");
-        const data = snapshot.val();
-        const orderEntries = Object.entries(data || {});
+function getLocationCoordinates(location){
+try{
+const decoded=decodeURIComponent(String(location||''));
+const match=decoded.match(/destination=([-0-9.]+),([-0-9.]+)/);
+if(!match)return null;
+return {latitude:Number(match[1]),longitude:Number(match[2])};
+}catch(error){
+return null;
+}
+}
 
-        const newEntries = orderEntries.filter(function(entry) {
-          return !seenOrderKeys.has(entry[0]);
-        });
+function buildLocationSection(location){
+const coordinates=getLocationCoordinates(location);
 
-        if (!firstOrderLoad && newEntries.length > 0) {
-          notifyNewOrder(newEntries[0][0]);
-        }
+if(!coordinates){
+return '<p><b>Location:</b> '+escapeText(location||'Not available')+'</p>';
+}
 
-        seenOrderKeys = new Set(
-          orderEntries.map(function(entry) {
-            return entry[0];
-          })
-        );
+const latitude=coordinates.latitude;
+const longitude=coordinates.longitude;
+const left=longitude-0.008;
+const right=longitude+0.008;
+const bottom=latitude-0.006;
+const top=latitude+0.006;
 
-        firstOrderLoad = false;
+const mapUrl=
+'https://www.openstreetmap.org/export/embed.html?bbox='+
+left+'%2C'+bottom+'%2C'+right+'%2C'+top+
+'&layer=mapnik&marker='+latitude+'%2C'+longitude;
 
-        if (!data) {
-          ordersBox.innerHTML = "<p>No orders yet.</p>";
-          return;
-        }
+const coordinatesText=latitude+', '+longitude;
 
-        const orders = Object.entries(data).reverse();
-        let html = "";
+return `
+<p><b>Customer Map:</b></p>
+<iframe class="customer-map" src="${mapUrl}"></iframe>
+<p>
+<button type="button" onclick="copyLocation('${coordinatesText}')">
+Copy Location Coordinates
+</button>
+</p>`;
+}
 
-        orders.forEach(function(entry) {
-          const orderKey = entry[0];
-          const order = entry[1];
+window.copyLocation=function(location){
+const box=document.createElement('textarea');
+box.value=location;
+document.body.appendChild(box);
+box.select();
+document.execCommand('copy');
+document.body.removeChild(box);
+alert('Location coordinates copied. Google Maps open maadi paste maadi.');
+};
 
-          const items = Object.values(order.items || [])
-            .map(function(item) {
-              return escapeText(item.name) + " × " + item.quantity;
-            })
-            .join("<br>");
+function buildStatusButtons(orderKey,trackingToken,status){
+const safeStatus=status||'New';
 
-          const time = order.createdAt
-            ? new Date(order.createdAt).toLocaleString("en-IN")
-            : "";
+const buttons=function(nextStatus,label){
+return `<button type="button" onclick="changeStatus('${orderKey}','${trackingToken}','${nextStatus}')">${label}</button>`;
+};
 
-          const locationSection = buildLocationSection(order.location);
-          const statusButtons = buildStatusButtons(
-            orderKey,
-            order.trackingToken || "",
-            order.status
-          );
-          html += `
-            <div class="order-card">
-              <p class="new">Status: ${escapeText(order.status)}</p>
-              <p><b>Order ID:</b> ${escapeText(order.orderId)}</p>
-              <p><b>Time:</b> ${escapeText(time)}</p>
-              <p><b>Customer:</b> ${escapeText(order.customerName)}</p>
-              <p><b>Phone:</b> ${escapeText(order.phone)}</p>
-              ${locationSection}
-              <p><b>Payment:</b> ${escapeText(order.payment)}</p>
-              <p><b>Items:</b><br>${items}</p>
-              <p><b>Food Total:</b> ₹${escapeText(order.foodTotal)}</p>
-              <p><b>Delivery Charge:</b> ₹${escapeText(order.deliveryCharge)}</p>
-              <p><b>Grand Total:</b> ₹${escapeText(order.grandTotal)}</p>
-              <p><b>Note:</b> ${escapeText(order.note || "No note")}</p>
+if(safeStatus==='New'){
+return `<div class="status-buttons">
+${buttons('Accepted','Accept')}
+${buttons('Rejected','Reject')}
+</div>`;
+}
 
-              ${statusButtons}
-            </div>
-          `;
-        });
+if(safeStatus==='Accepted'){
+return `<p class="new">Order accepted.</p>
+<div class="status-buttons">${buttons('Prepared','Prepared')}</div>`;
+}
 
-        ordersBox.innerHTML = html;
-      });
-    }
-  </script>
+if(safeStatus==='Prepared'){
+return `<p class="new">Food is prepared.</p>
+<div class="status-buttons">${buttons('Ready','Ready')}</div>`;
+}
 
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./service-worker.js");
-      });
-    }
-  </script>
+if(safeStatus==='Ready'){
+return `<p class="new">Delivery partner is on the way.</p>
+<div class="status-buttons">${buttons('Delivered','Delivered')}</div>`;
+}
+
+if(safeStatus==='Delivered'){
+return '<p class="new">Delivered successfully.</p>';
+}
+
+if(safeStatus==='Rejected'){
+return '<p class="new">Order rejected.</p>';
+}
+
+if(safeStatus==='Cancelled'){
+return '<p class="new">Order cancelled by customer.</p>';
+}
+
+return '';
+}
+
+function notifyNewOrder(orderKey){
+window.ringingOrderKey=orderKey;
+document.getElementById('new-order-alert').style.display='block';
+window.startOrderBell();
+}
+
+window.loadOrders=function(){
+onValue(ref(database,'orders'),function(snapshot){
+const ordersBox=document.getElementById('orders');
+const data=snapshot.val();
+const orderEntries=Object.entries(data||{});
+
+const newEntries=orderEntries.filter(function(entry){
+return !window.seenOrderKeys.has(entry[0]);
+});
+
+if(!window.firstOrderLoad&&newEntries.length>0){
+notifyNewOrder(newEntries[0][0]);
+}
+
+window.seenOrderKeys=new Set(
+orderEntries.map(function(entry){return entry[0];})
+);
+
+window.firstOrderLoad=false;
+
+if(!data){
+ordersBox.innerHTML='<p>No orders yet.</p>';
+return;
+}
+
+const orders=Object.entries(data).reverse();
+let html='';
+
+orders.forEach(function(entry){
+const orderKey=entry[0];
+const order=entry[1];
+
+const items=Object.values(order.items||[])
+.map(function(item){
+return escapeText(item.name)+' × '+item.quantity;
+}).join('<br>');
+
+const time=order.createdAt?
+new Date(order.createdAt).toLocaleString('en-IN'):'';
+
+const locationSection=buildLocationSection(order.location);
+
+const statusButtons=buildStatusButtons(
+orderKey,
+order.trackingToken||'',
+order.status
+);
+
+html+=`
+<div class="order-card">
+<p class="new">Status: ${escapeText(order.status)}</p>
+<p><b>Order ID:</b> ${escapeText(order.orderId)}</p>
+<p><b>Time:</b> ${escapeText(time)}</p>
+<p><b>Customer:</b> ${escapeText(order.customerName)}</p>
+<p><b>Phone:</b> ${escapeText(order.phone)}</p>
+${locationSection}
+<p><b>Payment:</b> ${escapeText(order.payment)}</p>
+<p><b>Items:</b><br>${items}</p>
+<p><b>Food Total:</b> ₹${escapeText(order.foodTotal)}</p>
+<p><b>Delivery Charge:</b> ₹${escapeText(order.deliveryCharge)}</p>
+<p><b>Grand Total:</b> ₹${escapeText(order.grandTotal)}</p>
+<p><b>Note:</b> ${escapeText(order.note||'No note')}</p>
+${statusButtons}
+</div>`;
+});
+
+ordersBox.innerHTML=html;
+});
+};
+</script>
+
+<script>
+if("serviceWorker" in navigator){
+window.addEventListener("load",function(){
+navigator.serviceWorker.register("./service-worker.js");
+});
+}
+</script>
 </body>
 </html>
