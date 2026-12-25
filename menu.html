@@ -6,54 +6,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e65100">
 <title>RS Food Express - Menu</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#fff3e0;color:#292929;text-align:center}
 button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16px;margin:5px;font-size:15px;font-weight:bold;cursor:pointer}
+
 .topbar{background:#e65100;color:white;padding:16px;display:flex;flex-direction:column;gap:14px;text-align:left}
 .topbar-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .location-info{display:flex;flex-direction:column;gap:5px}
 .location-info h2{font-size:19px;margin:0}
 .location-info p{font-size:13px;margin:0;color:#ffe0b2}
 .profile-icon{width:48px;height:48px;min-width:48px;border-radius:50%;background:white;color:#e65100;border:2px solid #ffcc80;font-size:25px;padding:0;margin:0}
-.header-search{display:flex;align-items:center;gap:9px;background:white;border-radius:28px;padding:0 15px;min-height:48px;box-shadow:0 3px 12px #00000018}
+.header-search{display:flex;align-items:center;gap:9px;background:white;border-radius:28px;padding:0 15px;min-height:48px}
 .header-search span{font-size:19px;color:#777}
 .header-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#292929;font-size:15px;padding:13px 0}
-.notice{color:#a34200;font-weight:bold;line-height:1.6;margin:18px}
-.festival-banner{width:calc(100% - 28px);max-width:900px;margin:18px auto 10px;padding:22px 18px;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(120deg,#9b2600 0%,#e65100 55%,#ff9b21 100%);box-shadow:0 5px 16px #8b3b1930;position:relative;overflow:hidden}
-.festival-banner:after{content:'🪁';position:absolute;right:18px;top:12px;font-size:54px;opacity:.9;transform:rotate(-12deg)}
-.festival-banner .festival-kicker{font-size:12px;letter-spacing:1.5px;font-weight:bold;color:#ffe6a8;margin:0 0 8px}
-.festival-banner h2{font-size:clamp(21px,4vw,30px);line-height:1.2;margin:0 60px 9px 0;color:#fff}
+
+.festival-banner{width:calc(100% - 28px);max-width:900px;margin:18px auto 10px;padding:22px 18px;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(120deg,#9b2600,#e65100 55%,#ff9b21);box-shadow:0 5px 16px #8b3b1930;position:relative;overflow:hidden}
+.festival-banner:after{content:'🪁';position:absolute;right:18px;top:12px;font-size:54px;transform:rotate(-12deg)}
+.festival-kicker{font-size:12px;letter-spacing:1.5px;font-weight:bold;color:#ffe6a8;margin:0 0 8px}
+.festival-banner h2{font-size:clamp(21px,4vw,30px);line-height:1.2;margin:0 60px 9px 0;color:white}
 .festival-banner p{font-size:14px;line-height:1.5;margin:0 55px 0 0;color:#fff8e8}
-.festival-banner .festival-tag{display:inline-block;margin-top:13px;padding:6px 11px;border-radius:20px;background:#fff1d6;color:#8d2a00;font-size:12px;font-weight:bold}
-@media(max-width:420px){.festival-banner{padding:18px 14px}.festival-banner:after{right:10px;font-size:42px}.festival-banner p{font-size:13px}}
-.actions{margin:12px}
+.festival-tag{display:inline-block;margin-top:13px;padding:6px 11px;border-radius:20px;background:#fff1d6;color:#8d2a00;font-size:12px;font-weight:bold}
+
 .section-title{color:#4b1d0d;margin:28px 12px 12px;font-size:25px}
 .section-subtitle{color:#666;padding:0 15px}
-.category-section{padding:8px 12px 4px;max-width:900px;margin:0 auto}
-.category-section h2{color:#4b1d0d;font-size:21px;margin:18px 0 10px}
-.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.category-button{margin:0;min-height:66px;background:#fff;color:#4b1d0d;border:2px solid #f5b288;border-radius:12px;padding:10px 6px;font-size:14px}
-.category-button.active{background:#e65100;color:#fff;border-color:#e65100}
-.category-button span{display:block;font-size:21px;margin-bottom:4px}
-.search-results{background:#fff3e0;padding:5px 0 15px}
-.search-results .section-title{margin-top:15px}
-#menu-note{color:#6e3a15;font-weight:bold}
+
 .hotel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;max-width:700px;margin:0 auto}
 .hotel-button{width:100%;min-width:0;min-height:85px;margin:0;background:white;color:#4b1d0d;border:2px solid #f5b288;border-radius:12px;padding:12px 6px;font-size:14px}
 .hotel-button small{display:block;color:#777;margin-top:6px;font-size:11px}
 .hotel-button.active{background:#e65100;color:white}
 .hotel-button.active small{color:white}
+
+.category-section{padding:8px 12px 4px;max-width:900px;margin:0 auto}
+.category-section h2{color:#4b1d0d;font-size:21px;margin:18px 0 10px}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category-button{margin:0;min-height:66px;background:white;color:#4b1d0d;border:2px solid #f5b288;border-radius:12px;padding:10px 6px;font-size:14px}
+.category-button.active{background:#e65100;color:white;border-color:#e65100}
+.category-button span{display:block;font-size:21px;margin-bottom:4px}
+
 #recommendation-box{width:92%;max-width:700px;margin:22px auto;padding:16px;background:#e8f5e9;border-left:5px solid #2e7d32;border-radius:12px}
-#recommendation-box h2{color:#2e7d32}
+#recommendation-box h2{color:#2e7d32;margin-top:5px}
 #recommendation-items{display:flex;flex-wrap:wrap;justify-content:center}
 .recommend-chip{background:white;color:#27622a;border:1px solid #b7d9ba}
+
+.search-results{background:#fff3e0;padding:5px 0 15px}
+.search-results .section-title{margin-top:15px}
+#menu-note{color:#6e3a15;font-weight:bold}
+
 #menu-items{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:10px 15px}
 .food-item{background:white;width:260px;overflow:hidden;border-radius:14px;box-shadow:0 2px 10px #b8a79f;padding-bottom:15px}
 .food-photo{width:100%;height:168px;background-image:url("menu-food-grid.png");background-repeat:no-repeat;background-size:600% 500%}
 .food-item h3{margin:14px 10px 8px;font-size:18px}
 .food-item p{color:#666;margin:0 12px 10px;font-size:13px}
 .tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#e5f4e6;color:#176d1c;font-size:12px;font-weight:bold}
+
+.notice{color:#a34200;font-weight:bold;line-height:1.6;margin:18px}
+.actions{margin:12px}
 #cart{width:92%;max-width:650px;margin:35px auto;padding:20px 0 35px;border-top:1px solid #c6b5aa}
 .cart-row{display:grid;grid-template-columns:1fr 38px 25px 38px 65px;align-items:center;gap:4px;margin:12px 0;text-align:left}
 .cart-row button{margin:0;padding:7px}
@@ -62,29 +71,43 @@ button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16
 #cart textarea{height:80px}
 #location-status{color:#a34200;min-height:22px}
 #map iframe{width:92%;height:220px;border:0;border-radius:10px}
+
 .modal{position:fixed;z-index:20;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;background:#0009}
 .modal-card{width:95%;max-width:430px;background:white;border-radius:15px;padding:25px 15px}
 .hidden{display:none!important}
 #toast{position:fixed;z-index:30;bottom:25px;left:50%;transform:translateX(-50%);background:#333;color:white;padding:13px 18px;border-radius:9px;max-width:90%}
-@media(max-width:550px){.food-item{width:100%;max-width:340px}.hotel-button{font-size:13px}.cart-row{grid-template-columns:1fr 32px 22px 32px 55px;font-size:14px}}
+
+@media(max-width:550px){
+.food-item{width:100%;max-width:340px}
+.hotel-button{font-size:13px}
+.cart-row{grid-template-columns:1fr 32px 22px 32px 55px;font-size:14px}
+}
+@media(max-width:420px){
+.festival-banner{padding:18px 14px}
+.festival-banner:after{right:10px;font-size:42px}
+.festival-banner p{font-size:13px}
+}
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
 <div class="topbar-row">
 <div class="location-info">
-<h2>📍 Hassan, Karnataka</h2><p>India</p>
+<h2>📍 Hassan, Karnataka</h2>
+<p>India</p>
 </div>
 <button class="profile-icon" onclick="editProfile()" aria-label="Edit Profile">👤</button>
 </div>
+
 <div class="header-search">
 <span>🔍</span>
 <input type="search" id="food-search" placeholder="Search food or restaurant..." oninput="searchFood()" aria-label="Search food or restaurant">
 </div>
 </header>
 
-<section class="festival-banner" aria-label="New Year and Makara Sankranti festival message">
+<section class="festival-banner">
 <p class="festival-kicker">RS FOOD EXPRESS • FESTIVE CELEBRATION</p>
 <h2>🎉 New Year &amp; Makara Sankranti Special</h2>
 <p>ಹೊಸ ವರ್ಷದ ಸಂಭ್ರಮ ಮತ್ತು ಮಕರ ಸಂಕ್ರಾಂತಿಯ ಸಿಹಿ ನೆನಪುಗಳಿಗೆ ನಿಮ್ಮ ನೆಚ್ಚಿನ ಆಹಾರವನ್ನು ಆರ್ಡರ್ ಮಾಡಿ!</p>
@@ -100,20 +123,27 @@ button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16
 <div class="category-grid" id="category-list"></div>
 </section>
 
+<!-- RECOMMENDATIONS NOW DISPLAY ABOVE FOOD MENU -->
+<section id="recommendation-box">
+<h2 id="recommendation-title">Recommended for you</h2>
+<p id="recommendation-text"></p>
+<div id="recommendation-items"></div>
+</section>
+
 <section class="search-results">
 <h2 class="section-title" id="menu-title">All Restaurants Menu</h2>
 <p id="menu-note"></p>
 <div id="menu-items"></div>
 </section>
 
-<p class="notice">Orders accepted from 6:00 PM to 11:00 PM only.<br>Minimum food order value: ₹100</p>
-<div class="actions"><button onclick="location.href='my-order.html'">My Order</button></div>
+<p class="notice">
+Orders accepted from 6:00 PM to 11:00 PM only.<br>
+Minimum food order value: ₹100
+</p>
 
-<section id="recommendation-box">
-<h2 id="recommendation-title">Recommended for you</h2>
-<p id="recommendation-text"></p>
-<div id="recommendation-items"></div>
-</section>
+<div class="actions">
+<button onclick="location.href='my-order.html'">My Order</button>
+</div>
 
 <section id="cart">
 <h2>My Cart</h2>
@@ -123,6 +153,7 @@ button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16
 <h3>Grand Total: ₹<span id="total">0</span></h3>
 <button onclick="clearCart()">Clear Cart</button>
 <hr>
+
 <h2>Delivery Details</h2>
 <input id="customer-name" placeholder="Your Name"><br><br>
 <input id="customer-phone" type="tel" placeholder="10 Digit Mobile Number"><br><br>
@@ -130,11 +161,16 @@ button{background:#e65100;color:white;border:0;border-radius:9px;padding:11px 16
 <button onclick="getCurrentLocation()">Use My Current Location</button>
 <p id="location-status"></p>
 <div id="map"></div><br>
-<textarea id="customer-note" placeholder="Special Instructions (Optional)"></textarea><br><br>
+
+<textarea id="customer-note" placeholder="Special Instructions (Optional)"></textarea>
+<br><br>
+
 <select id="payment-method">
 <option>Cash on Delivery</option>
 <option>UPI Payment</option>
-</select><br><br>
+</select>
+<br><br>
+
 <button onclick="placeOrder()">Place Order</button>
 </section>
 
@@ -194,21 +230,25 @@ const menuItems=[
 {hotel:'rs',name:'Ragi Dosa',price:45,desc:'Finger millet dosa with chutney',emoji:'🥞',healthy:true},
 {hotel:'rs',name:'Mini South Indian Meals',price:80,desc:'Rice, sambar, rasam, palya and curd',emoji:'🍱',healthy:true},
 {hotel:'rs',name:'Sprouted Moong Sundal',price:40,desc:'Protein-rich sprouts with coconut and spices',emoji:'🥗',healthy:true},
+
 {hotel:'nawabi',name:'Chicken Dum Biryani - Mini',price:90,desc:'Small portion of aromatic dum biryani',emoji:'🍛'},
 {hotel:'nawabi',name:'Chicken Dum Biryani - Regular',price:130,desc:'Fragrant rice with tender chicken',emoji:'🍛'},
 {hotel:'nawabi',name:'Egg Biryani',price:85,desc:'Spiced biryani rice with boiled eggs',emoji:'🍛'},
 {hotel:'nawabi',name:'Chicken 65 - Small',price:90,desc:'Spicy South Indian chicken starter',emoji:'🍗'},
 {hotel:'nawabi',name:'Veg Pulao',price:75,desc:'Mildly spiced rice with vegetables',emoji:'🍚',healthy:true},
+
 {hotel:'green',name:'Sprouts Protein Bowl',price:65,desc:'Moong sprouts, cucumber, carrot and lemon',emoji:'🥗',healthy:true},
 {hotel:'green',name:'Chana Salad Bowl',price:65,desc:'Boiled chickpeas with fresh vegetables',emoji:'🥗',healthy:true},
 {hotel:'green',name:'Grilled Chicken Salad',price:125,desc:'Grilled chicken with fresh salad greens',emoji:'🥙',healthy:true},
 {hotel:'green',name:'Fruit Bowl',price:55,desc:'Seasonal fresh-cut fruits',emoji:'🍎',healthy:true},
 {hotel:'green',name:'Banana Peanut Smoothie',price:60,desc:'Banana blended with peanut and milk',emoji:'🥤',healthy:true},
+
 {hotel:'rotti',name:'Akki Rotti (2)',price:45,desc:'Traditional rice flour rotti with chutney',emoji:'🫓',healthy:true},
 {hotel:'rotti',name:'Ragi Rotti (2)',price:50,desc:'Finger millet rotti with onion and herbs',emoji:'🫓',healthy:true},
 {hotel:'rotti',name:'Jowar Rotti (2)',price:50,desc:'Jowar rotti with chutney',emoji:'🫓',healthy:true},
 {hotel:'rotti',name:'Chapathi (2) with Dal',price:55,desc:'Two chapathis with homestyle dal',emoji:'🫓',healthy:true},
 {hotel:'rotti',name:'Neer Dosa (3)',price:45,desc:'Thin soft rice crepes with chutney',emoji:'🥞',healthy:true},
+
 {hotel:'fruit',name:'Watermelon Juice',price:35,desc:'Fresh watermelon juice, served chilled',emoji:'🍉',healthy:true},
 {hotel:'fruit',name:'Mixed Fruit Salad',price:60,desc:'Seasonal apple, papaya, banana and grapes',emoji:'🍇',healthy:true},
 {hotel:'fruit',name:'Papaya Fruit Bowl',price:45,desc:'Fresh ripe papaya pieces',emoji:'🍈',healthy:true},
@@ -242,10 +282,13 @@ function initialize(){
 fillDeliveryDetails();
 renderHotels();
 renderCategories();
+
 if(!userAge||userAge<1||userAge>120){
 $('age-box').classList.remove('hidden');
 renderMenu();
+$('recommendation-box').classList.add('hidden');
 }else{
+$('recommendation-box').classList.remove('hidden');
 renderMenu();
 renderRecommendations();
 }
@@ -260,6 +303,7 @@ return;
 userAge=age;
 localStorage.setItem('rsFoodCustomerAge',String(age));
 $('age-box').classList.add('hidden');
+$('recommendation-box').classList.remove('hidden');
 renderHotels();
 renderMenu();
 renderRecommendations();
@@ -299,10 +343,19 @@ $('menu-title').scrollIntoView({behavior:'smooth'});
 function itemMatchesCategory(item){
 if(selectedCategory==='all')return true;
 const name=item.name.toLowerCase();
-if(selectedCategory==='biryani')return name.includes('biryani')||name.includes('pulao');
-if(selectedCategory==='south')return ['idli','dosa','meals','sundal','rotti','chapathi'].some(word=>name.includes(word));
-if(selectedCategory==='healthy')return Boolean(item.healthy);
-if(selectedCategory==='fruits')return item.hotel==='fruit'||name.includes('fruit')||name.includes('banana peanut smoothie');
+
+if(selectedCategory==='biryani'){
+return name.includes('biryani')||name.includes('pulao');
+}
+if(selectedCategory==='south'){
+return ['idli','dosa','meals','sundal','rotti','chapathi'].some(word=>name.includes(word));
+}
+if(selectedCategory==='healthy'){
+return Boolean(item.healthy);
+}
+if(selectedCategory==='fruits'){
+return item.hotel==='fruit'||name.includes('fruit')||name.includes('banana peanut smoothie');
+}
 return true;
 }
 
@@ -312,6 +365,7 @@ function renderMenu(){
 const query=$('food-search').value.trim().toLowerCase();
 const hotel=hotels.find(h=>h.id===selectedHotel);
 const searchWords=query.replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean);
+
 const aliases={
 biriyani:'biryani',biryani:'biryani',
 chiken:'chicken',chikn:'chicken',
@@ -320,27 +374,38 @@ idly:'idli',idli:'idli',
 juice:'juice',fruits:'fruit',
 fruitsalad:'fruit',roti:'rotti',rotti:'rotti'
 };
-const normalize=text=>text.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(Boolean).map(word=>aliases[word]||word);
+
+const normalize=text=>text.toLowerCase()
+.replace(/[^a-z0-9\s]/g,' ')
+.split(/\s+/).filter(Boolean)
+.map(word=>aliases[word]||word);
 
 const list=menuItems.filter(item=>{
 const matchesHotel=selectedHotel==='all'||item.hotel===selectedHotel;
 const restaurant=hotels.find(h=>h.id===item.hotel);
 const searchable=normalize(item.name+' '+item.desc+' '+restaurant.name);
+
 const matchesSearch=searchWords.every(word=>{
 const target=aliases[word]||word;
 return searchable.some(value=>value.includes(target)||target.includes(value));
 });
+
 return matchesHotel&&itemMatchesCategory(item)&&(!query||matchesSearch);
 });
 
 const category=categories.find(c=>c.id===selectedCategory);
-$('menu-title').textContent=query?'Search Results':(selectedCategory==='all'?hotel.name+' Menu':category.name+' — '+hotel.name);
-$('menu-note').textContent=query?list.length+' items found':(selectedCategory==='all'?'Choose your favourite food and tap Add to Cart.':list.length+' items in this category.');
+
+$('menu-title').textContent=query?'Search Results':
+(selectedCategory==='all'?hotel.name+' Menu':category.name+' — '+hotel.name);
+
+$('menu-note').textContent=query?list.length+' items found':
+(selectedCategory==='all'?'Choose your favourite food and tap Add to Cart.':list.length+' items in this category.');
 
 $('menu-items').innerHTML=list.map(item=>{
 const index=menuItems.indexOf(item);
 const column=(index%5)+1;
 const row=Math.floor(index/5);
+
 return `
 <article class="food-item">
 <div class="food-photo" style="background-position:${column*20}% ${row*25}%"></div>
@@ -353,7 +418,10 @@ ${item.healthy?'<span class="tag">HEALTHY CHOICE</span><br>':''}
 }
 
 function renderRecommendations(){
+if(!userAge)return;
+
 let picks,message;
+
 if(userAge<=12){
 message='Simple and nutritious food choices for children.';
 picks=['Idli (2 Pieces)','Fruit Bowl','Banana Peanut Smoothie'];
@@ -364,8 +432,10 @@ picks=['Idli (2 Pieces)','Sprouts Protein Bowl','Chana Salad Bowl'];
 message='Popular meals and balanced food choices.';
 picks=['Chicken Dum Biryani - Regular','Grilled Chicken Salad','Sprouts Protein Bowl'];
 }
+
 $('recommendation-title').textContent='Recommended for Age '+userAge;
 $('recommendation-text').textContent=message;
+
 $('recommendation-items').innerHTML=picks.map(name=>{
 const index=menuItems.findIndex(x=>x.name===name);
 const item=menuItems[index];
@@ -399,6 +469,7 @@ let foodTotal=0;
 const html=cart.map((item,index)=>{
 const amount=item.price*item.quantity;
 foodTotal+=amount;
+
 return `
 <div class="cart-row">
 <b>${item.name}</b>
@@ -408,6 +479,7 @@ return `
 <span>₹${amount}</span>
 </div>`;
 }).join('');
+
 $('cart-items').innerHTML=html||'Cart empty';
 $('food-total').textContent=foodTotal;
 $('delivery-charge').textContent=cart.length?deliveryCharge:0;
@@ -430,14 +502,20 @@ $('profile-message').textContent='';
 $('profile-box').classList.remove('hidden');
 }
 
-function closeProfile(){$('profile-box').classList.add('hidden')}
+function closeProfile(){
+$('profile-box').classList.add('hidden');
+}
 
 function saveProfile(){
 const name=$('profile-name').value.trim();
 const phone=$('profile-phone').value.trim();
 const age=Number($('profile-age').value);
 const address=$('profile-address').value.trim();
-if(!name){$('profile-message').textContent='Enter your name.';return}
+
+if(!name){
+$('profile-message').textContent='Enter your name.';
+return;
+}
 if(!/^\d{10}$/.test(phone)){
 $('profile-message').textContent='Enter a valid 10-digit phone number.';
 return;
@@ -446,28 +524,35 @@ if(!Number.isInteger(age)||age<1||age>120){
 $('profile-message').textContent='Enter a valid age.';
 return;
 }
+
 localStorage.setItem('rsFoodCustomerProfile',JSON.stringify({name,phone,address}));
 localStorage.setItem('rsFoodCustomerAge',String(age));
 userAge=age;
 fillDeliveryDetails();
 renderRecommendations();
+$('recommendation-box').classList.remove('hidden');
 closeProfile();
 toast('Profile saved successfully');
 }
 
 function getCurrentLocation(){
 const status=$('location-status');
+
 if(!navigator.geolocation){
 status.textContent='Location is not supported. Enter address manually.';
 return;
 }
+
 status.textContent='Getting your location...';
+
 navigator.geolocation.getCurrentPosition(position=>{
 const lat=position.coords.latitude;
 const lng=position.coords.longitude;
+
 $('customer-location').value=`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 status.textContent='Current location added successfully.';
-$('map').innerHTML=`<iframe title="Delivery location" src="https://www.google.com/maps?q=${lat},${lng}&z=16&output=embed"></iframe>`;
+$('map').innerHTML=`
+<iframe title="Delivery location" src="https://www.google.com/maps?q=${lat},${lng}&z=16&output=embed"></iframe>`;
 },()=>{
 status.textContent='Location permission denied. Enter address manually.';
 },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
@@ -480,10 +565,22 @@ const deliveryLocation=$('customer-location').value.trim();
 const payment=$('payment-method').value;
 const note=$('customer-note').value.trim();
 const hour=new Date().getHours();
-if(hour<18||hour>=23){toast('Orders accepted only from 6 PM to 11 PM.');return}
-if(!cart.length){toast('Please add food items first.');return}
+
+if(hour<18||hour>=23){
+toast('Orders accepted only from 6 PM to 11 PM.');
+return;
+}
+if(!cart.length){
+toast('Please add food items first.');
+return;
+}
+
 const foodTotal=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);
-if(foodTotal<100){toast('Minimum food order value is ₹100.');return}
+
+if(foodTotal<100){
+toast('Minimum food order value is ₹100.');
+return;
+}
 if(!name||!deliveryLocation||!/^\d{10}$/.test(phone)){
 toast('Enter your name, valid phone number and address.');
 return;
@@ -492,14 +589,20 @@ if(typeof window.saveOrderToFirebase!=='function'){
 toast('Order service is loading. Please try again.');
 return;
 }
-localStorage.setItem('rsFoodCustomerProfile',JSON.stringify({name,phone,address:deliveryLocation}));
+
+localStorage.setItem('rsFoodCustomerProfile',JSON.stringify({
+name,phone,address:deliveryLocation
+}));
+
 const orderId='RS'+Date.now().toString().slice(-6);
 const trackingToken=crypto.randomUUID();
+
 const orderData={
 orderId,trackingToken,customerName:name,phone,
 location:deliveryLocation,payment,note,items:cart,
 foodTotal,deliveryCharge,grandTotal:foodTotal+deliveryCharge
 };
+
 try{
 const orderKey=await window.saveOrderToFirebase(orderData);
 localStorage.setItem('rsFoodTrackingToken',trackingToken);
@@ -521,8 +624,9 @@ renderCart();
 <script type="module">
 import{initializeApp}from'https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js';
 import{getDatabase,ref,push,set}from'https://www.gstatic.com/firebasejs/12.17.1/firebase-database.js';
+
 const firebaseConfig={
-apiKey:'AIzaSyAjpTACwrbATk5PU3Em1fERe5twa0Hkqi4',
+apiKey:'AIzaSyAjpTACwrbATkP5KU3Em1fERe5twa0Hkqi4',
 authDomain:'rs-food-3260a.firebaseapp.com',
 databaseURL:'https://rs-food-3260a-default-rtdb.asia-southeast1.firebasedatabase.app',
 projectId:'rs-food-3260a',
@@ -530,8 +634,10 @@ storageBucket:'rs-food-3260a.firebasestorage.app',
 messagingSenderId:'268671249936',
 appId:'1:268671249936:web:81d69e7781e7ac1a27e495'
 };
+
 const app=initializeApp(firebaseConfig);
 const database=getDatabase(app);
+
 window.saveOrderToFirebase=async function(data){
 const order=push(ref(database,'orders'));
 await set(order,{...data,status:'New',createdAt:new Date().toISOString()});
@@ -541,5 +647,6 @@ orderId:data.orderId,status:'New'
 return order.key;
 };
 </script>
+
 </body>
 </html>
