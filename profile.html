@@ -1,23 +1,25 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Create Profile - RS Food</title>
+
 <style>
-body {
+body{
  margin:0;
  font-family:Arial;
  background:#fff3e0;
  text-align:center;
  color:#222;
 }
-header {
+header{
  background:#e65100;
  color:white;
  padding:20px;
 }
-.card {
+.card{
  background:white;
  width:min(88%,460px);
  margin:35px auto;
@@ -25,7 +27,7 @@ header {
  border-radius:15px;
  box-shadow:0 2px 10px #aaa;
 }
-input,textarea {
+input,textarea{
  width:92%;
  padding:12px;
  margin:8px;
@@ -34,15 +36,15 @@ input,textarea {
  font-size:16px;
  box-sizing:border-box;
 }
-textarea {height:80px}
-label {
+textarea{height:80px}
+label{
  display:block;
  text-align:left;
  margin-left:4%;
  font-weight:bold;
  color:#5c2c14;
 }
-button {
+button{
  background:#e65100;
  color:white;
  border:0;
@@ -51,15 +53,19 @@ button {
  margin:7px;
  font-size:16px;
  font-weight:bold;
+ cursor:pointer;
 }
+#message{font-weight:bold}
 </style>
 </head>
+
 <body>
 
 <header><h1>RS Food</h1></header>
 
 <div class="card">
 <div style="font-size:55px">👤</div>
+
 <h2>Create Your Profile</h2>
 <p>Enter your details to enjoy faster ordering.</p>
 
@@ -78,53 +84,76 @@ placeholder="Your Age">
 <textarea id="address"
 placeholder="House / Area / Landmark"></textarea>
 
-<button onclick="saveProfile()">Create Profile</button>
+<button id="createButton" onclick="saveProfile()">
+Create Profile
+</button>
 
 <p id="message"></p>
 </div>
 
 <script>
-function loadProfile() {
- try {
-  var p=JSON.parse(localStorage.getItem("rsFoodCustomerProfile"))||{};
+function loadProfile(){
+ try{
+  const p=JSON.parse(
+   localStorage.getItem("rsFoodCustomerProfile")
+  )||{};
+
   document.getElementById("name").value=p.name||"";
   document.getElementById("phone").value=p.phone||"";
   document.getElementById("address").value=p.address||"";
   document.getElementById("age").value=
-  localStorage.getItem("rsFoodCustomerAge")||"";
- } catch(e){}
+   localStorage.getItem("rsFoodCustomerAge")||"";
+
+ }catch(e){
+  console.log(e);
+ }
 }
 
-function saveProfile() {
- var name=document.getElementById("name").value.trim();
- var phone=document.getElementById("phone").value.trim();
- var age=Number(document.getElementById("age").value);
- var address=document.getElementById("address").value.trim();
- var message=document.getElementById("message");
+function saveProfile(){
 
- if(!name || !/^\d{10}$/.test(phone) || !address) {
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const age=Number(document.getElementById("age").value);
+ const address=document.getElementById("address").value.trim();
+
+ const message=document.getElementById("message");
+ const button=document.getElementById("createButton");
+
+ if(!name||!/^\d{10}$/.test(phone)||!address){
   message.style.color="red";
   message.innerText="Enter valid Name, Mobile Number and Address.";
   return;
  }
 
- if(!Number.isInteger(age)||age<1||age>120) {
+ if(!Number.isInteger(age)||age<1||age>120){
   message.style.color="red";
   message.innerText="Enter a valid age.";
   return;
  }
 
- localStorage.setItem("rsFoodCustomerProfile",
- JSON.stringify({name:name,phone:phone,address:address}));
+ try{
+  localStorage.setItem(
+   "rsFoodCustomerProfile",
+   JSON.stringify({name,phone,address})
+  );
 
- localStorage.setItem("rsFoodCustomerAge",String(age));
+  localStorage.setItem("rsFoodCustomerAge",String(age));
 
-message.style.color="green";
-message.innerText="Profile Created Successfully!";
+  message.style.color="green";
+  message.innerText="Profile Created Successfully! Opening Menu...";
 
-setTimeout(function(){
-    window.location.href="menu.html";
-},1000);
+  button.disabled=true;
+  button.innerText="Please Wait...";
+
+  setTimeout(function(){
+   window.location.replace("menu.html");
+  },1000);
+
+ }catch(error){
+  message.style.color="red";
+  message.innerText="Unable to save profile. Please try again.";
+  button.disabled=false;
+ }
 }
 
 loadProfile();
