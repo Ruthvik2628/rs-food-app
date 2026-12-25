@@ -256,6 +256,15 @@ getDatabase,ref,onValue,update
 
 const database=getDatabase(getApp());
 
+function escapeText(value){
+return String(value??'')
+.replaceAll('&','&amp;')
+.replaceAll('<','&lt;')
+.replaceAll('>','&gt;')
+.replaceAll('"','&quot;')
+.replaceAll("'","&#039;");
+}
+
 window.changeStatus=async function(orderKey,trackingToken,newStatus){
 try{
 const orderUpdate={status:newStatus};
@@ -455,6 +464,10 @@ ${statusButtons}
 });
 
 ordersBox.innerHTML=html;
+},function(error){
+console.error('Firebase orders read failed:',error);
+const ordersBox=document.getElementById('orders');
+ordersBox.innerHTML='<p style="color:#c62828;font-weight:bold">Could not load orders: '+escapeText(error.message||error.code||'Unknown Firebase error')+'</p><p>Please check Admin login UID and Firebase Database Rules.</p>';
 });
 };
 </script>
