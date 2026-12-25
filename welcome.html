@@ -5,13 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#e65100">
-<title>Welcome - RS Food Express</title>
+<title>Welcome | RS Food Express</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
 
 html,body{
-  margin:0;
   width:100%;
   min-height:100%;
   font-family:Arial,sans-serif;
@@ -19,146 +22,252 @@ html,body{
 
 body{
   min-height:100vh;
-  min-height:100svh;
-  background:linear-gradient(135deg,#fff3e0,#ffcc80,#ff8a50);
+  min-height:100dvh;
+  background:linear-gradient(135deg,#ff6d00,#ffab40,#fff3e0);
   display:flex;
-  justify-content:center;
   align-items:center;
-  padding:20px;
+  justify-content:center;
+  padding:15px;
+  overflow-x:hidden;
 }
 
-.welcome-container{
+.main-container{
   width:100%;
-  max-width:900px;
-  min-height:85vh;
-  background:white;
-  border-radius:25px;
-  box-shadow:0 8px 30px #0002;
+  min-height:calc(100vh - 30px);
+  min-height:calc(100dvh - 30px);
+  background:#fffaf3;
+  border:7px double #e65100;
+  border-radius:30px;
+  box-shadow:0 12px 35px #6d2c003d;
+  position:relative;
   display:flex;
-  flex-direction:column;
   justify-content:center;
   align-items:center;
+  padding:35px 20px;
+  overflow:hidden;
+}
+
+.main-container:before,
+.main-container:after{
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border:3px solid #ffcc80;
+  border-radius:50%;
+  opacity:.5;
+}
+
+.main-container:before{
+  top:-95px;
+  left:-95px;
+}
+
+.main-container:after{
+  bottom:-95px;
+  right:-95px;
+}
+
+.content{
+  width:100%;
+  max-width:750px;
   text-align:center;
-  padding:45px 25px;
+  position:relative;
+  z-index:2;
+  animation:appear 1s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
 .logo{
-  font-size:100px;
-  margin-bottom:10px;
+  width:125px;
+  height:125px;
+  margin:0 auto 15px;
+  border-radius:50%;
+  background:#fff0dc;
+  border:5px solid #ff9800;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:75px;
+  box-shadow:0 5px 15px #e6510030;
 }
 
-h1{
+.brand{
   color:#e65100;
-  font-size:clamp(30px,6vw,48px);
-  margin:10px 0;
+  font-size:clamp(30px,6vw,52px);
+  font-weight:900;
+  letter-spacing:2px;
+  margin-bottom:8px;
 }
 
-h2{
+.line{
+  width:130px;
+  height:5px;
+  background:#ff9800;
+  border-radius:20px;
+  margin:12px auto 22px;
+}
+
+.welcome{
   color:#5d4037;
-  font-size:28px;
-  margin:15px 0;
+  font-size:clamp(23px,4vw,32px);
+  margin-bottom:12px;
 }
 
 .tagline{
   color:#e65100;
+  font-size:20px;
   font-weight:bold;
-  font-size:21px;
+  margin-bottom:18px;
 }
 
 .description{
-  color:#666;
-  font-size:18px;
+  color:#6d625d;
+  font-size:17px;
   line-height:1.8;
-  max-width:600px;
-  margin:20px auto;
+  max-width:590px;
+  margin:0 auto 23px;
 }
 
 .features{
-  width:100%;
-  max-width:550px;
-  background:#fff3e0;
-  padding:20px;
-  border-radius:15px;
-  line-height:2.2;
-  color:#5d4037;
-  font-size:17px;
-  margin:15px 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  max-width:530px;
+  margin:0 auto 25px;
 }
 
-button{
+.feature{
+  background:white;
+  border:2px solid #ffcc80;
+  border-radius:14px;
+  padding:15px 8px;
+  color:#5d4037;
+  font-weight:bold;
+  font-size:15px;
+  box-shadow:0 3px 9px #e6510010;
+}
+
+.feature span{
+  display:block;
+  font-size:27px;
+  margin-bottom:6px;
+}
+
+.start-btn{
   width:100%;
-  max-width:350px;
-  padding:17px;
-  margin-top:25px;
-  background:#e65100;
+  max-width:330px;
+  padding:17px 25px;
+  background:linear-gradient(90deg,#e65100,#ff9100);
   color:white;
-  border:none;
-  border-radius:12px;
+  border:3px solid #ffd180;
+  border-radius:50px;
   font-size:20px;
   font-weight:bold;
+  letter-spacing:1px;
   cursor:pointer;
+  box-shadow:0 6px 16px #e6510040;
+  transition:.3s;
 }
 
-button:hover{
-  background:#bf360c;
+.start-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 9px 20px #e6510060;
 }
 
 .footer{
-  margin-top:35px;
-  color:#999;
-  font-size:14px;
+  color:#9b8171;
+  font-size:13px;
+  margin-top:25px;
 }
 
-@media(max-width:600px){
-  .welcome-container{
-    min-height:90vh;
-    padding:30px 18px;
+@media(max-width:480px){
+  body{padding:9px}
+  .main-container{
+    min-height:calc(100vh - 18px);
+    min-height:calc(100dvh - 18px);
+    border-width:5px;
+    border-radius:22px;
+    padding:25px 14px;
   }
-  .logo{font-size:75px}
-  .description{font-size:16px}
-  .features{font-size:15px}
+  .logo{
+    width:100px;
+    height:100px;
+    font-size:60px;
+  }
+  .description{font-size:15px}
+  .feature{font-size:13px;padding:12px 5px}
+  .feature span{font-size:24px}
 }
 </style>
 </head>
 
 <body>
 
-<main class="welcome-container">
+<div class="main-container">
 
-  <div class="logo">🍔</div>
+  <main class="content">
 
-  <h1>RS FOOD EXPRESS</h1>
+    <div class="logo">🍔</div>
 
-  <p class="tagline">
-    Delicious Food, Fresh Taste!
-  </p>
+    <h1 class="brand">RS FOOD EXPRESS</h1>
 
-  <h2>Welcome to RS Food</h2>
+    <div class="line"></div>
 
-  <p class="description">
-    Enjoy your favourite food at your doorstep.
-    Discover delicious meals, explore our menu
-    and order your favourite dishes easily.
-    Fresh food and fast delivery at your service!
-  </p>
+    <h2 class="welcome">Welcome to RS Food!</h2>
 
-  <div class="features">
-    🍕 Delicious Food<br>
-    🚚 Fast Delivery<br>
-    ❤️ Fresh & Quality Meals<br>
-    🥗 Healthy Food Choices
-  </div>
+    <p class="tagline">
+      Delicious Food, Fresh Taste!
+    </p>
 
-  <button onclick="startApp()">
-    GET STARTED →
-  </button>
+    <p class="description">
+      Your favourite food is just one click away.
+      Explore delicious meals, healthy food,
+      fresh fruits and special dishes.
+      We bring happiness and tasty food
+      straight to your doorstep!
+    </p>
 
-  <div class="footer">
-    <p>Thank you for choosing RS Food Express!</p>
-    <p>Fresh Food | Fast Delivery | Best Taste</p>
-  </div>
+    <div class="features">
 
-</main>
+      <div class="feature">
+        <span>🍕</span>
+        Delicious Food
+      </div>
+
+      <div class="feature">
+        <span>🚚</span>
+        Fast Delivery
+      </div>
+
+      <div class="feature">
+        <span>🥗</span>
+        Healthy Choices
+      </div>
+
+      <div class="feature">
+        <span>❤️</span>
+        Fresh & Quality
+      </div>
+
+    </div>
+
+    <button class="start-btn" onclick="startApp()">
+      GET STARTED &nbsp; →
+    </button>
+
+    <div class="footer">
+      <p>Made with ❤️ for Food Lovers</p>
+      <p>RS Food Express © 2026</p>
+    </div>
+
+  </main>
+
+</div>
 
 <script>
 function startApp(){
